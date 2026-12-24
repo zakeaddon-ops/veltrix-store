@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veltrix Store — Toko Serba Ada Digital, Fisik, Kuliner & Jasa</title>
+  <meta name="description" content="Veltrix Store: Belanja produk digital, fashion & aksesoris, makanan & minuman, serta jasa kreatif dengan harga terbaik dan checkout mudah via WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f8f9ff;
+      --grid-line: rgba(99, 102, 241, 0.08);
+      --ink: #18181b;
+      --ink-muted: #52525b;
+      --ink-light: #71717a;
+      --surface: #ffffff;
+      --surface-soft: #f4f4f5;
+      --yellow: #fde047;
+      --yellow-hover: #facc15;
+      --mint: #bbf7d0;
+      --mint-strong: #86efac;
+      --indigo: #4f46e5;
+      --indigo-soft: #e0e7ff;
+      --pink: #fbcfe8;
+      --pink-strong: #f9a8d4;
+      --blue-soft: #bae6fd;
+      --red-soft: #fecdd3;
+      --border: 2px solid var(--ink);
+      --shadow-sm: 0 2px 0 var(--ink);
+      --shadow-md: 0 3px 0 var(--ink);
+      --shadow-lg: 0 4px 0 var(--ink);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      padding-bottom: 110px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    svg.ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    svg.ico-sm {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    svg.ico-lg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    svg.ico-xl {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Neo-brutalist card base */
+    .neo-card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rainbow-strip {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #fde047 0%, #fde047 25%, #60a5fa 25%, #60a5fa 50%, #4ade80 50%, #4ade80 75%, #f472b6 75%, #f472b6 100%);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    /* Top Capsule Header */
+    .top-header {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      margin-bottom: 16px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-inner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #fde047 0% 25%, #60a5fa 25% 50%, #4ade80 50% 75%, #f472b6 75% 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--indigo);
+      color: #ffffff;
+      border: var(--border);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .pill-btn.primary {
+      background: var(--indigo);
+      color: #ffffff;
+    }
+
+    .pill-btn.yellow {
+      background: var(--yellow);
+    }
+
+    .pill-btn.mint {
+      background: var(--mint);
+    }
+
+    .pill-btn.pink {
+      background: var(--pink);
+    }
+
+    .icon-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform 0.12s ease;
+    }
+
+    .icon-circle-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      margin-bottom: 16px;
+    }
+
+    .hero-body {
+      padding: 18px;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--surface);
+    }
+
+    .status-badge.dark {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .status-badge.mint {
+      background: var(--mint);
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 3.8vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .highlight-pill {
+      display: inline-block;
+      background: var(--yellow);
+      border: var(--border);
+      border-radius: 12px;
+      padding: 2px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-pill.mint {
+      background: var(--mint);
+    }
+
+    .hero-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+      max-width: 680px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+    }
+
+    .stat-pill.yellow { background: var(--yellow); }
+    .stat-pill.mint { background: var(--mint); }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar-card {
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 0.88rem;
+      background: transparent;
+    }
+
+    .stock-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .stock-toggle.active {
+      background: var(--mint);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.12s ease;
+    }
+
+    .cat-pill:hover {
+      background: var(--surface-soft);
+    }
+
+    .cat-pill.active {
+      background: var(--yellow);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .card-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .discount-badge {
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .stock-badge {
+      background: var(--mint);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .stock-badge.out {
+      background: var(--red-soft);
+    }
+
+    .product-thumb {
+      height: 104px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .thumb-digital { background: linear-gradient(135deg, #e0e7ff, #bae6fd); }
+    .thumb-fashion { background: linear-gradient(135deg, #fef08a, #fed7aa); }
+    .thumb-fnb { background: linear-gradient(135deg, #bbf7d0, #d9f99d); }
+    .thumb-jasa { background: linear-gradient(135deg, #fbcfe8, #e9d5ff); }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin-bottom: 5px;
+    }
+
+    .product-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 0.74rem;
+      color: var(--ink-light);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .price-now {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .price-old {
+      font-size: 0.72rem;
+      color: var(--ink-light);
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-buy {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      background: var(--yellow);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-buy:hover:not(:disabled) {
+      background: var(--yellow-hover);
+    }
+
+    .btn-buy:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .btn-buy:disabled {
+      background: #e4e4e7;
+      color: #71717a;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-wish {
+      width: 36px;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-wish.active {
+      background: var(--pink);
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Info / Panduan / FAQ */
+    .section-card {
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      padding: 12px 16px;
+      border-bottom: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .section-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-header.blue { background: #e0f2fe; }
+    .section-header.mint { background: #dcfce7; }
+    .section-header.yellow { background: #fef9c3; }
+    .section-header.pink { background: #fce7f3; }
+
+    .faq-list {
+      padding: 8px 16px;
+    }
+
+    .faq-item {
+      border-bottom: 1.5px solid #e4e4e7;
+      padding: 12px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-a {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    .benefit-list {
+      list-style: none;
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .benefit-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--mint);
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Cart & Checkout */
+    .cart-layout {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .cart-layout {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .cart-items {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--bg-base);
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .cart-item-price {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .form-body {
+      padding: 14px 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .neo-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .neo-input:focus {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .summary-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1rem;
+      padding-top: 6px;
+      border-top: 1.5px dashed var(--ink);
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: var(--border);
+      background: var(--mint-strong);
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-checkout:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* Floating Bottom Nav */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      position: relative;
+    }
+
+    .nav-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-item.active .nav-icon {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-item.active {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .nav-icon.c-blue { background: var(--blue-soft); }
+    .nav-icon.c-mint { background: var(--mint); }
+    .nav-icon.c-home {
+      width: 42px;
+      height: 42px;
+      background: var(--indigo);
+      color: #ffffff;
+      border: var(--border);
+      margin-top: -10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-icon.c-yellow { background: var(--yellow); }
+    .nav-icon.c-pink { background: var(--pink); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.5);
+      z-index: 60;
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 6px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .modal-body {
+      padding: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .empty-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: var(--border);
+      background: var(--yellow);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Capsule Header -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand" onclick="switchView('home')" style="cursor:pointer;">
+          <div class="brand-icon" aria-hidden="true">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l8 13L20 6" />
+              <path d="M9.5 6L12 10.5L14.5 6" />
+            </svg>
+          </div>
+          <span>Veltrix Store</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-circle-btn" onclick="switchView('wishlist')" title="Favorit" aria-label="Favorit">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span class="badge-dot" id="wishCount">0</span>
+          </button>
+          <button class="pill-btn primary" onclick="applyPromoShortcut()">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            Promo
+          </button>
+          <button class="pill-btn yellow" onclick="switchView('cart')" aria-label="Keranjang">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span id="cartCountHeader">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW: HOME / KATALOG -->
+    <main id="view-home" class="view-section active">
+      <!-- Hero Card -->
+      <section class="neo-card hero-card">
+        <div class="rainbow-strip"></div>
+        <div class="hero-body">
+          <div class="status-row">
+            <span class="status-badge dark"><span class="dot-green"></span> TOKO BUKA 24 JAM</span>
+            <span class="status-badge">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              PROSES CEPAT
+            </span>
+            <span class="status-badge mint">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              GARANSI PENUH
+            </span>
+          </div>
+          <h1 class="hero-title">
+            Belanja Kebutuhanmu di <span class="highlight-pill">Veltrix Store</span>
+          </h1>
+          <p class="hero-desc">
+            Pilihan lengkap produk digital, fashion &amp; aksesoris, makanan &amp; minuman, hingga jasa kreatif. Stok diperbarui langsung dan bisa langsung checkout lewat WhatsApp!
+          </p>
+          <div class="hero-meta-row">
+            <div class="hero-stats">
+              <span class="stat-pill yellow" id="totalProdPill">0 Produk</span>
+              <span class="stat-pill mint" id="readyProdPill">0 Ready Stok</span>
+              <span class="stat-pill">Kode Promo: <strong>TOKO10</strong></span>
+            </div>
+            <div class="hero-cta-group">
+              <button class="pill-btn" onclick="resetFilters()">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                </svg>
+                Segarkan
+              </button>
+              <button class="pill-btn mint" onclick="openCSModal()">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                Chat Admin (WA)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Category Toolbar -->
+      <section class="neo-card toolbar-card">
+        <div class="search-row">
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Cari produk digital, fashion, kuliner, atau jasa..." oninput="renderProducts()" />
+          </div>
+          <button class="stock-toggle" id="stockToggleBtn" onclick="toggleReadyOnly()">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            Ready Stok Saja
+          </button>
+        </div>
+        <div class="category-pills" id="categoryPills">
+          <button class="cat-pill active" data-cat="Semua" onclick="setCategory('Semua')">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+            </svg>
+            Semua
+          </button>
+          <button class="cat-pill" data-cat="Produk Digital" onclick="setCategory('Produk Digital')">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>
+            </svg>
+            Produk Digital
+          </button>
+          <button class="cat-pill" data-cat="Fashion & Fisik" onclick="setCategory('Fashion & Fisik')">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+            </svg>
+            Fashion &amp; Fisik
+          </button>
+          <button class="cat-pill" data-cat="Makanan & Minuman" onclick="setCategory('Makanan & Minuman')">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+            Makanan &amp; Minuman
+          </button>
+          <button class="cat-pill" data-cat="Jasa Kreatif" onclick="setCategory('Jasa Kreatif')">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+            </svg>
+            Jasa Kreatif
+          </button>
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <section class="product-grid" id="productGrid"></section>
+    </main>
+
+    <!-- VIEW: WISHLIST / FAVORIT -->
+    <section id="view-wishlist" class="view-section">
+      <div class="neo-card section-card">
+        <div class="section-header pink">
+          <span class="section-title-group">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            Produk Favorit Kamu
+          </span>
+          <button class="pill-btn" onclick="switchView('home')">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+            </svg>
+            Kembali ke Katalog
+          </button>
+        </div>
+        <div style="padding:14px;">
+          <div class="product-grid" id="wishlistGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: KERANJANG & CHECKOUT -->
+    <section id="view-cart" class="view-section">
+      <div class="neo-card hero-card">
+        <div class="rainbow-strip"></div>
+        <div class="hero-body" style="padding:14px 18px;">
+          <h2 class="hero-title" style="margin-bottom:4px;">
+            Keranjang &amp; <span class="highlight-pill mint">Checkout WhatsApp</span>
+          </h2>
+          <p class="hero-desc" style="margin-bottom:0;">
+            Periksa pesananmu, masukkan kode promo <strong>TOKO10</strong> untuk diskon 10%, lalu kirim pesanan langsung ke WhatsApp Admin Veltrix Store.
+          </p>
+        </div>
+      </div>
+
+      <div class="cart-layout">
+        <div class="neo-card section-card">
+          <div class="section-header yellow">
+            <span class="section-title-group">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+              Daftar Belanjaan
+            </span>
+            <button class="pill-btn" onclick="clearCart()">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+              </svg>
+              Kosongkan
+            </button>
+          </div>
+          <div class="cart-items" id="cartItemsContainer"></div>
+        </div>
+
+        <div class="neo-card section-card">
+          <div class="section-header mint">
+            <span class="section-title-group">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+              </svg>
+              Data Pembeli &amp; Pembayaran
+            </span>
+          </div>
+          <form class="form-body" onsubmit="handleCheckout(event)">
+            <div class="form-group">
+              <label for="buyerName">Nama Lengkap</label>
+              <input class="neo-input" id="buyerName" type="text" placeholder="Contoh: Budi Santoso" required />
+            </div>
+            <div class="form-group">
+              <label for="buyerWa">Nomor WhatsApp</label>
+              <input class="neo-input" id="buyerWa" type="tel" placeholder="0812xxxxxxxx" required />
+            </div>
+            <div class="form-group">
+              <label for="buyerPay">Metode Pembayaran</label>
+              <select class="neo-input" id="buyerPay">
+                <option value="QRIS (Semua E-Wallet & Bank)">QRIS (Semua E-Wallet &amp; Bank)</option>
+                <option value="Transfer Bank (BCA / BRI / Mandiri)">Transfer Bank (BCA / BRI / Mandiri)</option>
+                <option value="E-Wallet (DANA / OVO / GoPay)">E-Wallet (DANA / OVO / GoPay)</option>
+                <option value="COD (Khusus Produk Fisik)">COD (Khusus Produk Fisik)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="buyerNote">Alamat / Catatan Pesanan</label>
+              <textarea class="neo-input" id="buyerNote" rows="2" placeholder="Alamat pengiriman atau email untuk produk digital..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="promoInput">Kode Promo</label>
+              <div class="promo-row">
+                <input class="neo-input" id="promoInput" type="text" placeholder="Masukkan kode (mis. TOKO10)" />
+                <button type="button" class="pill-btn yellow" onclick="applyPromoCode()">Pakai</button>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="summarySubtotal">Rp 0</strong>
+              </div>
+              <div class="summary-line">
+                <span>Diskon Promo</span>
+                <strong id="summaryDiscount" style="color:#16a34a;">- Rp 0</strong>
+              </div>
+              <div class="summary-total">
+                <span>Total Bayar</span>
+                <span id="summaryTotal">Rp 0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-checkout">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              Checkout via WhatsApp
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PANDUAN & FAQ -->
+    <section id="view-guide" class="view-section">
+      <div class="neo-card hero-card">
+        <div class="rainbow-strip"></div>
+        <div class="hero-body" style="padding:16px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 class="hero-title" style="margin-bottom:4px;">
+              Panduan &amp; <span class="highlight-pill mint">Informasi Toko</span>
+            </h2>
+            <p class="hero-desc" style="margin-bottom:0;">
+              Cara belanja, metode pembayaran, estimasi pengiriman, dan garansi di Veltrix Store.
+            </p>
+          </div>
+          <button class="pill-btn yellow" onclick="switchView('home')">
+            Mulai Belanja
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="neo-card section-card">
+        <div class="section-header blue">
+          <span class="section-title-group">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+            </svg>
+            Pertanyaan Umum (FAQ)
+          </span>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>Bagaimana cara memesan produk di Veltrix Store?</span>
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              Pilih produk yang Anda inginkan di halaman Katalog, klik tombol <strong>+ Keranjang</strong>, lalu buka menu <strong>Keranjang</strong> di navigasi bawah. Isi nama, nomor WhatsApp, dan catatan, lalu klik <strong>Checkout via WhatsApp</strong>.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>Berapa lama proses pengiriman produk digital, fisik, dan kuliner?</span>
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <strong>Produk Digital:</strong> diproses instan 1–10 menit setelah pembayaran terkonfirmasi.<br/>
+              <strong>Makanan &amp; Minuman:</strong> dikirim di hari yang sama via kurir instan.<br/>
+              <strong>Fashion &amp; Fisik:</strong> dikemas maksimal 1x24 jam (JNE/J&amp;T/SiCepat).
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>Metode pembayaran apa saja yang didukung?</span>
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              Kami menerima QRIS (semua e-wallet &amp; m-banking), Transfer Bank (BCA, BRI, Mandiri), DANA, OVO, GoPay, serta COD untuk produk fisik tertentu.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>Apakah setiap produk mendapatkan garansi?</span>
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              Ya! Produk digital bergaransi penuh sesuai masa aktif, dan produk fisik memiliki garansi tukar baru jika barang diterima dalam kondisi cacat (sertakan video unboxing).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="neo-card section-card">
+        <div class="section-header mint">
+          <span class="section-title-group">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+            Keunggulan Belanja di Veltrix Store
+          </span>
+        </div>
+        <ul class="benefit-list">
+          <li>
+            <span class="check-badge">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            Satu toko lengkap untuk kebutuhan Digital, Fashion, Kuliner, dan Jasa Kreatif.
+          </li>
+          <li>
+            <span class="check-badge">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            Stok real-time &amp; harga transparan tanpa biaya tersembunyi.
+          </li>
+          <li>
+            <span class="check-badge">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            Admin responsif 24 jam via WhatsApp untuk konsultasi maupun klaim garansi.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Bottom Navigation -->
+  <nav class="bottom-nav-wrap" aria-label="Navigasi Utama">
+    <div class="bottom-nav">
+      <button class="nav-item" id="nav-guide" onclick="switchView('guide')">
+        <span class="nav-icon c-blue">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span>Panduan</span>
+      </button>
+      <button class="nav-item" id="nav-wishlist" onclick="switchView('wishlist')">
+        <span class="nav-icon c-mint">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+        </span>
+        <span>Favorit</span>
+      </button>
+      <button class="nav-item active" id="nav-home" onclick="switchView('home')">
+        <span class="nav-icon c-home">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </span>
+        <span>Katalog</span>
+      </button>
+      <button class="nav-item" id="nav-cart" onclick="switchView('cart')">
+        <span class="nav-icon c-yellow">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+        </span>
+        <span>Keranjang</span>
+      </button>
+      <button class="nav-item" onclick="openCSModal()">
+        <span class="nav-icon c-pink">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </span>
+        <span>Chat CS</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="modal-box">
+      <div class="section-header yellow">
+        <span id="modalTitle">Detail Produk</span>
+        <button class="pill-btn" onclick="closeModal('detailModal')" aria-label="Tutup">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Chat CS / Order Preview Modal -->
+  <div class="modal-backdrop" id="csModal" onclick="closeModalOnBackdrop(event, 'csModal')">
+    <div class="modal-box">
+      <div class="section-header pink">
+        <span class="section-title-group">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Bantuan &amp; Chat Admin
+        </span>
+        <button class="pill-btn" onclick="closeModal('csModal')" aria-label="Tutup">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="display:grid; gap:12px;">
+        <p style="font-size:0.86rem; color:var(--ink-muted); line-height:1.5;">
+          Butuh bantuan memilih produk, tanya stok grosir, atau konsultasi jasa kreatif? Hubungi admin Veltrix Store langsung lewat WhatsApp!
+        </p>
+        <div class="summary-box">
+          <div class="summary-line"><span>Jam Layanan</span><strong>08.00 – 22.00 WIB</strong></div>
+          <div class="summary-line"><span>WhatsApp Admin</span><strong>+62 812-3456-7890</strong></div>
+        </div>
+        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Veltrix%20Store,%20saya%20ingin%20bertanya%20tentang%20produk." target="_blank" rel="noopener" class="btn-checkout" style="text-decoration:none; color:var(--ink);">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Buka WhatsApp Admin
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Konfigurasi Nomor WhatsApp Toko (ubah sesuai nomor Anda)
+    const STORE_WHATSAPP = "6281234567890";
+
+    // Daftar produk toko (kosong terlebih dahulu, tambahkan objek produk di sini nanti)
+    const PRODUCTS = [];
+
+    let activeCategory = "Semua";
+    let readyOnly = false;
+    let cart = JSON.parse(localStorage.getItem("veltrix_cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("veltrix_wish") || "[]");
+    let appliedPromo = null;
+
+    const SVG_ICONS = {
+      bag: `<svg class="ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+      cart: `<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+      heartOutline: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      heartFill: `<svg class="ico" viewBox="0 0 24 24" fill="#ef4444" stroke="#18181b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      search: `<svg class="ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      chat: `<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`
+    };
+
+    function formatRp(num) {
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function calcDiscountPercent(price, oldPrice) {
+      if (!oldPrice || oldPrice <= price) return 0;
+      return Math.round(((oldPrice - price) / oldPrice) * 100);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function saveState() {
+      localStorage.setItem("veltrix_cart", JSON.stringify(cart));
+      localStorage.setItem("veltrix_wish", JSON.stringify(wishlist));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCountHeader").textContent = totalItems;
+      document.getElementById("wishCount").textContent = wishlist.length;
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderProducts();
+    }
+
+    function toggleReadyOnly() {
+      readyOnly = !readyOnly;
+      document.getElementById("stockToggleBtn").classList.toggle("active", readyOnly);
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "Semua";
+      readyOnly = false;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("stockToggleBtn").classList.remove("active");
+      setCategory("Semua");
+      showToast("Katalog diperbarui!");
+    }
+
+    function getCategoryIcon(category) {
+      if (category === "Produk Digital") {
+        return `<svg class="ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>`;
+      }
+      if (category === "Fashion & Fisik") {
+        return `<svg class="ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`;
+      }
+      if (category === "Makanan & Minuman") {
+        return `<svg class="ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
+      }
+      return `<svg class="ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`;
+    }
+
+    function createProductCardHTML(p) {
+      const disc = calcDiscountPercent(p.price, p.oldPrice);
+      const isOut = p.stock <= 0;
+      const isWished = wishlist.includes(p.id);
+      return `
+        <article class="product-card">
+          <div>
+            <div class="card-badges">
+              ${disc > 0 ? `<span class="discount-badge">-${disc}%</span>` : `<span></span>`}
+              <span class="stock-badge ${isOut ? "out" : ""}">
+                ${isOut ? "HABIS" : "STOK " + p.stock}
+              </span>
+            </div>
+            <div class="product-thumb ${p.thumbClass || 'thumb-digital'}" onclick="openDetail(${p.id})" style="cursor:pointer;">
+              ${getCategoryIcon(p.category)}
+            </div>
+            <span class="cat-tag">${p.category}</span>
+            <h3 class="product-title" onclick="openDetail(${p.id})" style="cursor:pointer;">${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price-now">${formatRp(p.price)}</span>
+              ${p.oldPrice > p.price ? `<span class="price-old">${formatRp(p.oldPrice)}</span>` : ""}
+            </div>
+            <div class="card-actions">
+              <button class="btn-buy" ${isOut ? "disabled" : ""} onclick="addToCart(${p.id})">
+                ${isOut ? "Stok Habis" : `${SVG_ICONS.cart} + Keranjang`}
+              </button>
+              <button class="btn-wish ${isWished ? "active" : ""}" onclick="toggleWishlist(${p.id})" title="Simpan ke Favorit">
+                ${isWished ? SVG_ICONS.heartFill : SVG_ICONS.heartOutline}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts() {
+      document.getElementById("totalProdPill").textContent = `${PRODUCTS.length} Produk`;
+      const readyCount = PRODUCTS.filter(p => p.stock > 0).length;
+      document.getElementById("readyProdPill").textContent = `${readyCount} Ready Stok`;
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "Semua" || p.category === activeCategory;
+        const matchStock = !readyOnly || p.stock > 0;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchStock && matchQuery;
+      });
+
+      const grid = document.getElementById("productGrid");
+      if (PRODUCTS.length === 0) {
+        grid.innerHTML = `<div class="neo-card empty-state" style="grid-column: 1 / -1;">
+          <div class="empty-icon-box">${SVG_ICONS.bag}</div>
+          <strong style="font-size:1rem; color:var(--ink);">Toko masih kosong</strong>
+          <p style="font-size:0.84rem; margin:6px 0 14px;">Belum ada produk yang ditampilkan saat ini. Produk akan segera hadir di Veltrix Store!</p>
+          <button class="pill-btn mint" onclick="openCSModal()">${SVG_ICONS.chat} Hubungi Admin (WA)</button>
+        </div>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="neo-card empty-state" style="grid-column: 1 / -1;">
+          <div class="empty-icon-box">${SVG_ICONS.search}</div>
+          <strong style="color:var(--ink);">Produk tidak ditemukan</strong>
+          <p style="font-size:0.82rem; margin-top:4px;">Coba kata kunci lain atau tekan tombol Segarkan.</p>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(createProductCardHTML).join("");
+    }
+
+    function renderWishlist() {
+      const grid = document.getElementById("wishlistGrid");
+      const items = PRODUCTS.filter(p => wishlist.includes(p.id));
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <div class="empty-icon-box" style="background:var(--pink);">${SVG_ICONS.heartOutline}</div>
+          <strong style="color:var(--ink);">Belum ada produk favorit</strong>
+          <p style="font-size:0.82rem; margin-top:4px;">Tekan ikon hati pada produk di katalog untuk menyimpannya di sini.</p>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = items.map(createProductCardHTML).join("");
+    }
+
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(x => x !== id);
+        showToast("Dihapus dari Favorit");
+      } else {
+        wishlist.push(id);
+        showToast("Ditambahkan ke Favorit");
+      }
+      saveState();
+      renderProducts();
+      renderWishlist();
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod || prod.stock <= 0) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast("Mencapai batas stok tersedia!");
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, qty: 1 });
+      }
+      saveState();
+      showToast(`"${prod.name}" masuk keranjang!`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!item || !prod) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      } else if (item.qty > prod.stock) {
+        item.qty = prod.stock;
+        showToast("Stok maksimal tercapai");
+      }
+      saveState();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      appliedPromo = null;
+      saveState();
+      renderCart();
+      showToast("Keranjang dikosongkan");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <div class="empty-icon-box">${SVG_ICONS.bag}</div>
+          <strong style="color:var(--ink);">Keranjang masih kosong</strong>
+          <p style="font-size:0.82rem; margin:4px 0 12px;">Yuk pilih produk favoritmu di katalog!</p>
+          <button class="pill-btn yellow" onclick="switchView('home')">Lihat Katalog</button>
+        </div>`;
+        updateSummary(0);
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map(c => {
+        const p = PRODUCTS.find(x => x.id === c.id);
+        if (!p) return "";
+        const lineTotal = p.price * c.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${p.name}</div>
+              <div class="cart-item-price">${formatRp(p.price)} × ${c.qty} = <strong>${formatRp(lineTotal)}</strong></div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
+              <strong style="min-width:18px; text-align:center; font-size:0.84rem;">${c.qty}</strong>
+              <button class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateSummary(subtotal);
+    }
+
+    function updateSummary(subtotal) {
+      let discount = 0;
+      if (appliedPromo === "TOKO10") {
+        discount = Math.round(subtotal * 0.10);
+      }
+      const total = Math.max(0, subtotal - discount);
+      document.getElementById("summarySubtotal").textContent = formatRp(subtotal);
+      document.getElementById("summaryDiscount").textContent = "- " + formatRp(discount);
+      document.getElementById("summaryTotal").textContent = formatRp(total);
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (code === "TOKO10") {
+        appliedPromo = "TOKO10";
+        showToast("Kode promo TOKO10 aktif! Diskon 10%");
+        renderCart();
+      } else {
+        appliedPromo = null;
+        showToast("Kode promo tidak valid. Coba: TOKO10");
+        renderCart();
+      }
+    }
+
+    function applyPromoShortcut() {
+      appliedPromo = "TOKO10";
+      document.getElementById("promoInput").value = "TOKO10";
+      showToast("Promo TOKO10 (Diskon 10%) diaktifkan!");
+      renderCart();
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast("Keranjang masih kosong!");
+        return;
+      }
+      const name = document.getElementById("buyerName").value.trim();
+      const wa = document.getElementById("buyerWa").value.trim();
+      const pay = document.getElementById("buyerPay").value;
+      const note = document.getElementById("buyerNote").value.trim() || "-";
+
+      let subtotal = 0;
+      const lines = cart.map((c, idx) => {
+        const p = PRODUCTS.find(x => x.id === c.id);
+        const lineTotal = p.price * c.qty;
+        subtotal += lineTotal;
+        return `${idx + 1}. ${p.name} (${c.qty}x) - ${formatRp(lineTotal)}`;
+      });
+
+      const discount = appliedPromo === "TOKO10" ? Math.round(subtotal * 0.10) : 0;
+      const total = Math.max(0, subtotal - discount);
+
+      const message =
+`Halo Admin *Veltrix Store*, saya ingin memesan:
+
+*Daftar Pesanan:*
+${lines.join("\n")}
+
+Subtotal: ${formatRp(subtotal)}
+Diskon (${appliedPromo || "Tidak ada"}): -${formatRp(discount)}
+*Total Bayar: ${formatRp(total)}*
+
+*Data Pembeli:*
+- Nama: ${name}
+- No. WA: ${wa}
+- Pembayaran: ${pay}
+- Alamat/Catatan: ${note}
+
+Mohon konfirmasinya ya, terima kasih!`;
+
+      const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+      showToast("Mengarahkan ke WhatsApp Admin...");
+    }
+
+    function openDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modalTitle").textContent = p.category;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="product-thumb ${p.thumbClass || 'thumb-digital'}" style="height:130px; margin-bottom:12px;">
+          ${getCategoryIcon(p.category)}
+        </div>
+        <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">${p.name}</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); line-height:1.5; margin-bottom:12px;">${p.desc}</p>
+        <div class="price-row" style="margin-bottom:14px;">
+          <span class="price-now" style="font-size:1.2rem;">${formatRp(p.price)}</span>
+          ${p.oldPrice > p.price ? `<span class="price-old">${formatRp(p.oldPrice)}</span>` : ""}
+          <span class="stock-badge ${p.stock <= 0 ? "out" : ""}" style="margin-left:auto;">
+            ${p.stock <= 0 ? "HABIS" : "STOK " + p.stock}
+          </span>
+        </div>
+        <button class="btn-buy" style="width:100%; padding:11px;" ${p.stock <= 0 ? "disabled" : ""} onclick="addToCart(${p.id}); closeModal('detailModal');">
+          ${p.stock <= 0 ? "Stok Habis" : `${SVG_ICONS.cart} Tambah ke Keranjang`}
+        </button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openCSModal() {
+      document.getElementById("csModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      const navBtn = document.getElementById(`nav-${viewName}`);
+      if (navBtn) navBtn.classList.add("active");
+
+      if (viewName === "cart") renderCart();
+      if (viewName === "wishlist") renderWishlist();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleFaq(btn) {
+      const ans = btn.nextElementSibling;
+      const isHidden = ans.style.display === "none";
+      ans.style.display = isHidden ? "block" : "none";
+    }
+
+    // Init
+    updateBadges();
+    renderProducts();
+  </script>
+</body>
+</html>
