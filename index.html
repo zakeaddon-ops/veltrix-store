@@ -998,6 +998,83 @@
       margin-bottom: 12px;
       color: var(--ink);
     }
+
+    /* Admin Panel & Dashboard */
+    .admin-login-wrap {
+      max-width: 440px;
+      margin: 24px auto;
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .admin-stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 12px 14px;
+    }
+
+    .stat-card-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-card-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stat-card-sub {
+      font-size: 0.72rem;
+      color: var(--ink-light);
+      margin-top: 2px;
+    }
+
+    .admin-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .admin-grid {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: start;
+      }
+    }
+
+    .admin-prod-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--bg-base);
+    }
+
+    .env-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
@@ -1033,6 +1110,11 @@
               <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
             </svg>
             <span id="cartCountHeader">0</span>
+          </button>
+          <button class="icon-circle-btn" onclick="switchView('admin')" title="Dashboard Admin" aria-label="Dashboard Admin">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
           </button>
         </div>
       </div>
@@ -1373,6 +1455,161 @@
         </ul>
       </div>
     </section>
+
+    <!-- VIEW: ADMIN LOGIN & DASHBOARD -->
+    <section id="view-admin" class="view-section">
+      <!-- Login Admin Panel -->
+      <div id="adminLoginBox" class="admin-login-wrap">
+        <div class="neo-card">
+          <div class="section-header yellow">
+            <span class="section-title-group">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Login Admin Panel
+            </span>
+            <span class="stat-pill" style="font-size:0.66rem; padding:2px 8px;">ADMIN</span>
+          </div>
+          <form class="form-body" onsubmit="handleAdminLogin(event)">
+            <p style="font-size:0.84rem; color:var(--ink-muted); line-height:1.5;">
+              Masukkan sandi admin dari Environment Variable (<code>ADMIN_PASSWORD</code>) untuk mengakses Dashboard Admin Veltrix Store.
+            </p>
+            <div class="env-status-row" id="envStatusRowLogin">
+              <span class="stat-pill">Memeriksa Environment Variable...</span>
+            </div>
+            <div class="form-group">
+              <label for="adminPasswordInput">Sandi Dashboard Admin</label>
+              <input class="neo-input" id="adminPasswordInput" type="password" placeholder="Masukkan sandi admin..." required />
+            </div>
+            <div id="adminLoginError" style="display:none; font-size:0.8rem; font-weight:700; color:#dc2626; background:var(--red-soft); border:1.5px solid var(--ink); border-radius:10px; padding:8px 10px;"></div>
+            <button type="submit" class="pill-btn primary" style="width:100%; justify-content:center; padding:11px; font-size:0.88rem;">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>
+              </svg>
+              Masuk ke Dashboard Admin
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Dashboard Admin (after login) -->
+      <div id="adminDashboardBox" style="display:none;">
+        <div class="neo-card hero-card">
+          <div class="rainbow-strip"></div>
+          <div class="hero-body" style="padding:16px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <div class="status-row" style="margin-bottom:6px;">
+                <span class="status-badge dark"><span class="dot-green"></span> ADMIN AKTIF</span>
+                <span class="status-badge mint">DASHBOARD PANEL</span>
+              </div>
+              <h2 class="hero-title" style="margin-bottom:4px;">
+                Dashboard <span class="highlight-pill">Veltrix Store</span>
+              </h2>
+              <p class="hero-desc" style="margin-bottom:0;">
+                Tambah produk baru, kelola stok, dan pantau status Environment Variable Vercel.
+              </p>
+            </div>
+            <div class="hero-cta-group">
+              <button class="pill-btn" onclick="switchView('home')">Lihat Katalog</button>
+              <button class="pill-btn pink" onclick="logoutAdmin()">Keluar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-label">Total Produk</div>
+            <div class="stat-card-value" id="adminStatTotal">0</div>
+            <div class="stat-card-sub">Di katalog toko</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Ready Stok</div>
+            <div class="stat-card-value" id="adminStatReady">0</div>
+            <div class="stat-card-sub">Siap dibeli</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">ENV Chat Owner</div>
+            <div class="stat-card-value" id="adminStatOwnerEnv" style="font-size:0.92rem;">-</div>
+            <div class="stat-card-sub" id="adminStatOwnerSub">OWNER_WHATSAPP</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">ENV Sandi Admin</div>
+            <div class="stat-card-value" id="adminStatPassEnv" style="font-size:0.92rem;">-</div>
+            <div class="stat-card-sub">ADMIN_PASSWORD</div>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Form Tambah Produk -->
+          <div class="neo-card section-card">
+            <div class="section-header yellow">
+              <span class="section-title-group">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="M12 5v14"/>
+                </svg>
+                Tambah Produk Baru
+              </span>
+            </div>
+            <form class="form-body" onsubmit="handleAddProduct(event)">
+              <div class="form-group">
+                <label for="prodName">Nama Produk</label>
+                <input class="neo-input" id="prodName" type="text" placeholder="Contoh: Paket Desain Canva Pro 1 Tahun" required />
+              </div>
+              <div class="form-group">
+                <label for="prodCat">Kategori</label>
+                <select class="neo-input" id="prodCat">
+                  <option value="Produk Digital">Produk Digital</option>
+                  <option value="Fashion & Fisik">Fashion &amp; Fisik</option>
+                  <option value="Makanan & Minuman">Makanan &amp; Minuman</option>
+                  <option value="Jasa Kreatif">Jasa Kreatif</option>
+                </select>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="form-group">
+                  <label for="prodPrice">Harga Jual (Rp)</label>
+                  <input class="neo-input" id="prodPrice" type="number" min="0" placeholder="25000" required />
+                </div>
+                <div class="form-group">
+                  <label for="prodOldPrice">Harga Coret (Opsional)</label>
+                  <input class="neo-input" id="prodOldPrice" type="number" min="0" placeholder="50000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prodStock">Stok Awal</label>
+                <input class="neo-input" id="prodStock" type="number" min="0" value="10" required />
+              </div>
+              <div class="form-group">
+                <label for="prodDesc">Deskripsi Singkat</label>
+                <textarea class="neo-input" id="prodDesc" rows="2" placeholder="Jelaskan detail atau keunggulan produk..." required></textarea>
+              </div>
+              <button type="submit" class="btn-checkout" style="background:var(--yellow);">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="M12 5v14"/>
+                </svg>
+                Tambahkan ke Toko
+              </button>
+            </form>
+          </div>
+
+          <!-- Daftar Produk Admin -->
+          <div class="neo-card section-card">
+            <div class="section-header mint">
+              <span class="section-title-group">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                Kelola Produk
+              </span>
+              <div style="display:flex; gap:6px;">
+                <button class="pill-btn" onclick="exportProductsJson()" title="Unduh products.json">Export</button>
+                <button class="pill-btn" onclick="clearAllProducts()" title="Kosongkan semua produk">Kosongkan</button>
+              </div>
+            </div>
+            <div class="cart-items" id="adminProductList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- Floating Bottom Navigation -->
@@ -1459,13 +1696,13 @@
         </p>
         <div class="summary-box">
           <div class="summary-line"><span>Jam Layanan</span><strong>08.00 – 22.00 WIB</strong></div>
-          <div class="summary-line"><span>WhatsApp Admin</span><strong>+62 812-3456-7890</strong></div>
+          <div class="summary-line"><span>WhatsApp Owner</span><strong id="csWaDisplay">+62 812-3456-7890</strong></div>
         </div>
-        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Veltrix%20Store,%20saya%20ingin%20bertanya%20tentang%20produk." target="_blank" rel="noopener" class="btn-checkout" style="text-decoration:none; color:var(--ink);">
+        <a id="csWaLink" href="https://wa.me/6281234567890?text=Halo%20Owner%20Veltrix%20Store,%20saya%20ingin%20bertanya%20tentang%20produk." target="_blank" rel="noopener" class="btn-checkout" style="text-decoration:none; color:var(--ink);">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
           </svg>
-          Buka WhatsApp Admin
+          Chat Owner di WhatsApp
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
           </svg>
@@ -1478,11 +1715,13 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Konfigurasi Nomor WhatsApp Toko (ubah sesuai nomor Anda)
-    const STORE_WHATSAPP = "6281234567890";
+    // Konfigurasi Nomor WhatsApp Owner (otomatis terdeteksi dari env OWNER_WHATSAPP jika tersedia)
+    let STORE_WHATSAPP = "6281234567890";
+    let envStatus = { mode: "checking", hasOwnerWhatsapp: false, hasAdminPassword: false };
+    let isAdminLoggedIn = sessionStorage.getItem("veltrix_admin_auth") === "1";
 
-    // Daftar produk toko (kosong terlebih dahulu, tambahkan objek produk di sini nanti)
-    const PRODUCTS = [];
+    // Daftar produk toko (kosong terlebih dahulu, dikelola dari Dashboard Admin)
+    let PRODUCTS = JSON.parse(localStorage.getItem("veltrix_products") || "[]");
 
     let activeCategory = "Semua";
     let readyOnly = false;
@@ -1862,6 +2101,7 @@ Mohon konfirmasinya ya, terima kasih!`;
 
       if (viewName === "cart") renderCart();
       if (viewName === "wishlist") renderWishlist();
+      if (viewName === "admin") renderAdminView();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1871,9 +2111,227 @@ Mohon konfirmasinya ya, terima kasih!`;
       ans.style.display = isHidden ? "block" : "none";
     }
 
+    function saveProducts() {
+      localStorage.setItem("veltrix_products", JSON.stringify(PRODUCTS));
+      renderProducts();
+      renderWishlist();
+      renderAdminView();
+    }
+
+    function getThumbClass(cat) {
+      if (cat === "Produk Digital") return "thumb-digital";
+      if (cat === "Fashion & Fisik") return "thumb-fashion";
+      if (cat === "Makanan & Minuman") return "thumb-fnb";
+      return "thumb-jasa";
+    }
+
+    function updateOwnerWhatsappUI() {
+      const displayEl = document.getElementById("csWaDisplay");
+      const linkEl = document.getElementById("csWaLink");
+      if (displayEl) {
+        displayEl.textContent = "+" + STORE_WHATSAPP;
+      }
+      if (linkEl) {
+        linkEl.href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent("Halo Owner Veltrix Store, saya ingin bertanya tentang produk.")}`;
+      }
+    }
+
+    async function loadEnvConfig() {
+      try {
+        const resp = await fetch("/api/config", { cache: "no-store" });
+        if (!resp.ok) throw new Error("API unavailable");
+        const data = await resp.json();
+        envStatus = data;
+        if (data.ownerWhatsapp) {
+          STORE_WHATSAPP = data.ownerWhatsapp;
+          updateOwnerWhatsappUI();
+        }
+      } catch {
+        envStatus = { mode: "static", hasOwnerWhatsapp: false, hasAdminPassword: false };
+      }
+      renderEnvIndicators();
+    }
+
+    function renderEnvIndicators() {
+      const row = document.getElementById("envStatusRowLogin");
+      if (row) {
+        if (envStatus.mode === "static") {
+          row.innerHTML = `<span class="stat-pill" style="background:var(--red-soft);">Mode Statis (/api/config belum aktif — deploy di Vercel)</span>`;
+        } else {
+          row.innerHTML = `
+            <span class="stat-pill ${envStatus.hasOwnerWhatsapp ? "mint" : "yellow"}">
+              OWNER_WHATSAPP: ${envStatus.hasOwnerWhatsapp ? "Terdeteksi" : "Default"}
+            </span>
+            <span class="stat-pill ${envStatus.hasAdminPassword ? "mint" : ""}" style="${envStatus.hasAdminPassword ? "" : "background:var(--red-soft);"}">
+              ADMIN_PASSWORD: ${envStatus.hasAdminPassword ? "Aktif" : "Belum Diatur"}
+            </span>
+          `;
+        }
+      }
+
+      const ownerStat = document.getElementById("adminStatOwnerEnv");
+      const ownerSub = document.getElementById("adminStatOwnerSub");
+      const passStat = document.getElementById("adminStatPassEnv");
+      if (ownerStat) {
+        ownerStat.textContent = envStatus.hasOwnerWhatsapp ? "Terdeteksi" : "Default";
+        ownerSub.textContent = "+" + STORE_WHATSAPP;
+      }
+      if (passStat) {
+        passStat.textContent = envStatus.hasAdminPassword ? "Terdeteksi" : (envStatus.mode === "static" ? "Statis" : "Belum Diatur");
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById("adminPasswordInput");
+      const errBox = document.getElementById("adminLoginError");
+      const password = input.value;
+      errBox.style.display = "none";
+
+      try {
+        const resp = await fetch("/api/admin-login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          errBox.textContent = data.error || "Sandi admin salah.";
+          errBox.style.display = "block";
+          return;
+        }
+        isAdminLoggedIn = true;
+        sessionStorage.setItem("veltrix_admin_auth", "1");
+        input.value = "";
+        showToast("Berhasil masuk ke Dashboard Admin!");
+        renderAdminView();
+      } catch {
+        errBox.textContent = "Endpoint /api/admin-login tidak tersedia. Pastikan website berjalan di Vercel dengan ADMIN_PASSWORD.";
+        errBox.style.display = "block";
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem("veltrix_admin_auth");
+      showToast("Keluar dari Dashboard Admin");
+      renderAdminView();
+    }
+
+    function handleAddProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCat").value;
+      const price = parseInt(document.getElementById("prodPrice").value, 10) || 0;
+      const oldPriceRaw = document.getElementById("prodOldPrice").value;
+      const oldPrice = oldPriceRaw ? parseInt(oldPriceRaw, 10) : 0;
+      const stock = parseInt(document.getElementById("prodStock").value, 10) || 0;
+      const desc = document.getElementById("prodDesc").value.trim();
+
+      const newProd = {
+        id: Date.now(),
+        name,
+        category,
+        price,
+        oldPrice,
+        stock,
+        thumbClass: getThumbClass(category),
+        desc
+      };
+
+      PRODUCTS.unshift(newProd);
+      saveProducts();
+      e.target.reset();
+      document.getElementById("prodStock").value = "10";
+      showToast(`Produk "${name}" ditambahkan!`);
+    }
+
+    function adjustAdminStock(id, delta) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      prod.stock = Math.max(0, prod.stock + delta);
+      saveProducts();
+    }
+
+    function deleteAdminProduct(id) {
+      PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+      cart = cart.filter(c => c.id !== id);
+      wishlist = wishlist.filter(w => w !== id);
+      saveState();
+      saveProducts();
+      showToast("Produk dihapus dari toko");
+    }
+
+    function clearAllProducts() {
+      if (PRODUCTS.length === 0) return;
+      PRODUCTS = [];
+      cart = [];
+      wishlist = [];
+      saveState();
+      saveProducts();
+      showToast("Semua produk dikosongkan");
+    }
+
+    function exportProductsJson() {
+      const blob = new Blob([JSON.stringify(PRODUCTS, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "products.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File products.json diunduh!");
+    }
+
+    function renderAdminView() {
+      const loginBox = document.getElementById("adminLoginBox");
+      const dashBox = document.getElementById("adminDashboardBox");
+      if (!loginBox || !dashBox) return;
+
+      renderEnvIndicators();
+
+      if (!isAdminLoggedIn) {
+        loginBox.style.display = "block";
+        dashBox.style.display = "none";
+        return;
+      }
+
+      loginBox.style.display = "none";
+      dashBox.style.display = "block";
+
+      document.getElementById("adminStatTotal").textContent = PRODUCTS.length;
+      document.getElementById("adminStatReady").textContent = PRODUCTS.filter(p => p.stock > 0).length;
+
+      const listEl = document.getElementById("adminProductList");
+      if (PRODUCTS.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:24px 12px;">
+          <div class="empty-icon-box">${SVG_ICONS.bag}</div>
+          <strong style="color:var(--ink);">Belum ada produk</strong>
+          <p style="font-size:0.8rem; margin-top:4px;">Gunakan form di samping untuk menambahkan produk pertama Anda.</p>
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = PRODUCTS.map(p => `
+        <div class="admin-prod-row">
+          <div class="cart-item-info">
+            <div class="cart-item-title">${p.name}</div>
+            <div class="cart-item-price">${p.category} · <strong>${formatRp(p.price)}</strong> · Stok: <strong>${p.stock}</strong></div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="adjustAdminStock(${p.id}, -1)" title="Kurangi stok">-</button>
+            <button type="button" class="qty-btn" onclick="adjustAdminStock(${p.id}, 1)" title="Tambah stok">+</button>
+            <button type="button" class="qty-btn" style="background:var(--red-soft);" onclick="deleteAdminProduct(${p.id})" title="Hapus produk">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
     // Init
     updateBadges();
     renderProducts();
+    updateOwnerWhatsappUI();
+    loadEnvConfig();
   </script>
 </body>
 </html>
