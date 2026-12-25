@@ -1693,6 +1693,27 @@
     </div>
   </div>
 
+  <!-- QRIS Payment Modal -->
+  <div class="modal-backdrop" id="qrisModal" onclick="closeModalOnBackdrop(event, 'qrisModal')">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="section-header mint">
+        <span>Pembayaran QRIS</span>
+        <button class="pill-btn" onclick="closeModal('qrisModal')" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" style="display:grid; gap:12px; text-align:center;">
+        <div id="qrisImageContainer"></div>
+        <strong id="qrisAmount"></strong>
+        <div id="qrisStringContainer" style="display:none;">
+          <span style="font-size:0.78rem; color:var(--ink-muted);">Kode QRIS</span>
+          <textarea id="qrisString" class="neo-input" rows="3" readonly style="width:100%; resize:none; margin-top:6px;"></textarea>
+          <button type="button" class="pill-btn yellow" style="margin-top:8px;" onclick="copyQrisString()">Salin Kode QRIS</button>
+        </div>
+        <a id="qrisPaymentLink" href="#" target="_blank" rel="noopener" class="btn-checkout" style="display:none; text-decoration:none; color:var(--ink);">Buka Halaman Pembayaran</a>
+        <a id="qrisWhatsappLink" href="#" target="_blank" rel="noopener" class="pill-btn mint" style="justify-content:center; text-decoration:none; color:var(--ink);">Konfirmasi via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Chat CS / Order Preview Modal -->
   <div class="modal-backdrop" id="csModal" onclick="closeModalOnBackdrop(event, 'csModal')">
     <div class="modal-box">
@@ -1736,7 +1757,7 @@
   <script>
     // Konfigurasi Nomor WhatsApp Owner (otomatis terdeteksi dari env OWNER_WHATSAPP jika tersedia)
     let STORE_WHATSAPP = "6281234567890";
-    let envStatus = { mode: "checking", hasOwnerWhatsapp: false, hasAdminPassword: false };
+    let envStatus = { mode: "checking", hasOwnerWhatsapp: false, hasAdminPassword: false, hasQrisConfig: false, hasQrisApiKey: false, hasQrisApiUrl: false };
     let isAdminLoggedIn = sessionStorage.getItem("veltrix_admin_auth") === "1";
 
     // Daftar produk toko (kosong terlebih dahulu, dikelola dari Dashboard Admin)
@@ -2029,7 +2050,7 @@
       renderCart();
     }
 
-    function handleCheckout(e) {
+    async function handleCheckout(e) {
       e.preventDefault();
       if (cart.length === 0) {
         showToast("Keranjang masih kosong!");
@@ -2069,9 +2090,91 @@ Diskon (${appliedPromo || "Tidak ada"}): -${formatRp(discount)}
 
 Mohon konfirmasinya ya, terima kasih!`;
 
-      const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener");
-      showToast("Mengarahkan ke WhatsApp Admin...");
+      if (pay.startsWith("QRIS") && envStatus.hasQrisConfig) {
+        await createQrisPayment({
+          amount: total,
+          name,
+          wa,
+          note,
+          message,
+        });
+      } else {
+        const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank", "noopener");
+        showToast(pay.startsWith("QRIS") ? "QRIS belum dikonfigurasi — melanjutkan via WhatsApp." : "Mengarahkan ke WhatsApp Admin...");
+      }
+    }
+
+    async function createQrisPayment({ amount, name, wa, note, message }) {
+      const submitButton = document.querySelector(".btn-checkout[type='submit']");
+      if (submitButton) submitButton.disabled = true;
+      showToast("Menyiapkan pembayaran QRIS...");
+
+      try {
+        const response = await fetch("/api/create-qris", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            amount,
+            currency: "IDR",
+            reference: `VELTRIX-${Date.now()}`,
+            description: "Pembayaran Veltrix Store",
+            customer: { name, phone: wa, note },
+          }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Gagal membuat pembayaran QRIS.");
+
+        document.getElementById("qrisAmount").textContent = `${formatRp(amount)} · ${data.reference || data.paymentId || ""}`;
+
+        const imageContainer = document.getElementById("qrisImageContainer");
+        imageContainer.innerHTML = "";
+        if (data.qrImageUrl && /^https?:\/\//i.test(data.qrImageUrl)) {
+          const image = document.createElement("img");
+          image.src = data.qrImageUrl;
+          image.alt = "QRIS";
+          image.style.cssText = "max-width:280px; width:100%; border:2px solid var(--ink); border-radius:12px;";
+          imageContainer.appendChild(image);
+        }
+
+        const stringContainer = document.getElementById("qrisStringContainer");
+        if (data.qrString) {
+          document.getElementById("qrisString").value = data.qrString;
+          stringContainer.style.display = "block";
+        } else {
+          stringContainer.style.display = "none";
+        }
+
+        const paymentLink = document.getElementById("qrisPaymentLink");
+        if (data.paymentUrl && /^https?:\/\//i.test(data.paymentUrl)) {
+          paymentLink.href = data.paymentUrl;
+          paymentLink.style.display = "block";
+        } else {
+          paymentLink.style.display = "none";
+        }
+
+        document.getElementById("qrisWhatsappLink").href =
+          `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+        document.getElementById("qrisModal").classList.add("open");
+        showToast("QRIS siap. Selesaikan pembayarannya.");
+      } catch (error) {
+        showToast(error.message || "Gagal membuat pembayaran QRIS.");
+        const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank", "noopener");
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    }
+
+    async function copyQrisString() {
+      const value = document.getElementById("qrisString").value;
+      try {
+        await navigator.clipboard.writeText(value);
+        showToast("Kode QRIS disalin.");
+      } catch {
+        document.getElementById("qrisString").select();
+        showToast("Kode QRIS dipilih. Tekan Ctrl+C untuk menyalin.");
+      }
     }
 
     function openDetail(id) {
@@ -2166,7 +2269,7 @@ Mohon konfirmasinya ya, terima kasih!`;
           updateOwnerWhatsappUI();
         }
       } catch {
-        envStatus = { mode: "static", hasOwnerWhatsapp: false, hasAdminPassword: false };
+        envStatus = { mode: "static", hasOwnerWhatsapp: false, hasAdminPassword: false, hasQrisConfig: false, hasQrisApiKey: false, hasQrisApiUrl: false };
       }
       renderEnvIndicators();
     }
@@ -2183,6 +2286,9 @@ Mohon konfirmasinya ya, terima kasih!`;
             </span>
             <span class="stat-pill ${envStatus.hasAdminPassword ? "mint" : ""}" style="${envStatus.hasAdminPassword ? "" : "background:var(--red-soft);"}">
               ADMIN_PASSWORD: ${envStatus.hasAdminPassword ? "Aktif" : "Belum Diatur"}
+            </span>
+            <span class="stat-pill ${envStatus.hasQrisConfig ? "mint" : ""}" style="${envStatus.hasQrisConfig ? "" : "background:var(--red-soft);"}">
+              QRIS: ${envStatus.hasQrisConfig ? "Terkonfigurasi" : "Belum Diatur"}
             </span>
           `;
         }

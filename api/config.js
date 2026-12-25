@@ -14,6 +14,16 @@ export default function handler(req, res) {
     process.env.ADMIN_PASS ||
     "";
 
+  const qrisApiKey =
+    process.env.QRIS_API_KEY ||
+    process.env.PAYMENT_API_KEY ||
+    "";
+
+  const qrisApiUrl =
+    process.env.QRIS_API_URL ||
+    process.env.PAYMENT_API_URL ||
+    "";
+
   // Normalisasi nomor WA (hapus +, spasi, tanda hubung; ubah 08... menjadi 628...)
   let normalizedWa = rawOwnerWa.replace(/[^\d]/g, "");
   if (normalizedWa.startsWith("0")) {
@@ -26,5 +36,8 @@ export default function handler(req, res) {
     ownerWhatsapp: normalizedWa,
     hasOwnerWhatsapp: Boolean(normalizedWa),
     hasAdminPassword: Boolean(adminPassword),
+    hasQrisConfig: Boolean(qrisApiKey && qrisApiUrl),
+    hasQrisApiKey: Boolean(qrisApiKey),
+    hasQrisApiUrl: Boolean(qrisApiUrl),
   });
 }
