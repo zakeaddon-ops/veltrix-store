@@ -10,6 +10,7 @@
   <meta property="og:site_name" content="Veltrix Store" />
   <meta property="og:title" content="Veltrix Store — Digital Store • Fast • Secure • Reliable" />
   <meta property="og:description" content="Pilihan lengkap produk digital, fashion &amp; aksesoris, makanan &amp; minuman, hingga jasa kreatif. Proses cepat &amp; checkout langsung via WhatsApp!" />
+  <meta property="og:url" content="__SITE_URL__" />
   <meta property="og:image" content="https://zakeaddon-ops.github.io/veltrix-store/og-preview.png" />
   <meta property="og:image:secure_url" content="https://zakeaddon-ops.github.io/veltrix-store/og-preview.png" />
   <meta property="og:image:type" content="image/png" />
@@ -22,6 +23,7 @@
   <meta name="twitter:description" content="Pilihan lengkap produk digital, fashion &amp; aksesoris, makanan &amp; minuman, hingga jasa kreatif. Proses cepat &amp; checkout langsung via WhatsApp!" />
   <meta name="twitter:image" content="https://zakeaddon-ops.github.io/veltrix-store/og-preview.png" />
 
+  <link rel="canonical" href="__SITE_URL__" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -517,6 +519,13 @@
       place-items: center;
       margin-bottom: 10px;
       position: relative;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
     }
 
     .thumb-digital { background: linear-gradient(135deg, #e0e7ff, #bae6fd); }
@@ -1575,6 +1584,10 @@
                 <label for="prodDesc">Deskripsi Singkat</label>
                 <textarea class="neo-input" id="prodDesc" rows="2" placeholder="Jelaskan detail atau keunggulan produk..." required></textarea>
               </div>
+              <div class="form-group">
+                <label for="prodImageUrl">Link Gambar Produk (Opsional)</label>
+                <input class="neo-input" id="prodImageUrl" type="url" placeholder="https://contoh.com/gambar-produk.jpg" />
+              </div>
               <button type="submit" class="btn-checkout" style="background:var(--yellow);">
                 <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14"/><path d="M12 5v14"/>
@@ -1813,6 +1826,7 @@
       const disc = calcDiscountPercent(p.price, p.oldPrice);
       const isOut = p.stock <= 0;
       const isWished = wishlist.includes(p.id);
+      const imageUrl = getProductImageUrl(p.imageUrl);
       return `
         <article class="product-card">
           <div>
@@ -1823,7 +1837,7 @@
               </span>
             </div>
             <div class="product-thumb ${p.thumbClass || 'thumb-digital'}" onclick="openDetail(${p.id})" style="cursor:pointer;">
-              ${getCategoryIcon(p.category)}
+              ${imageUrl ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove();" />` : getCategoryIcon(p.category)}
             </div>
             <span class="cat-tag">${p.category}</span>
             <h3 class="product-title" onclick="openDetail(${p.id})" style="cursor:pointer;">${p.name}</h3>
@@ -2146,10 +2160,11 @@ Mohon konfirmasinya ya, terima kasih!`;
     function openDetail(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
+      const imageUrl = getProductImageUrl(p.imageUrl);
       document.getElementById("modalTitle").textContent = p.category;
       document.getElementById("modalBody").innerHTML = `
         <div class="product-thumb ${p.thumbClass || 'thumb-digital'}" style="height:130px; margin-bottom:12px;">
-          ${getCategoryIcon(p.category)}
+          ${imageUrl ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(p.name)}" onerror="this.remove();" />` : getCategoryIcon(p.category)}
         </div>
         <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">${p.name}</h3>
         <p style="font-size:0.86rem; color:var(--ink-muted); line-height:1.5; margin-bottom:12px;">${p.desc}</p>
@@ -2211,6 +2226,25 @@ Mohon konfirmasinya ya, terima kasih!`;
       if (cat === "Fashion & Fisik") return "thumb-fashion";
       if (cat === "Makanan & Minuman") return "thumb-fnb";
       return "thumb-jasa";
+    }
+
+    function getProductImageUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
     }
 
     function updateOwnerWhatsappUI() {
@@ -2318,6 +2352,12 @@ Mohon konfirmasinya ya, terima kasih!`;
       const oldPrice = oldPriceRaw ? parseInt(oldPriceRaw, 10) : 0;
       const stock = parseInt(document.getElementById("prodStock").value, 10) || 0;
       const desc = document.getElementById("prodDesc").value.trim();
+      const imageInput = document.getElementById("prodImageUrl").value.trim();
+      const imageUrl = imageInput ? getProductImageUrl(imageInput) : "";
+      if (imageInput && !imageUrl) {
+        showToast("Gunakan link gambar HTTPS yang valid.");
+        return;
+      }
 
       const newProd = {
         id: Date.now(),
@@ -2327,6 +2367,7 @@ Mohon konfirmasinya ya, terima kasih!`;
         oldPrice,
         stock,
         thumbClass: getThumbClass(category),
+        imageUrl,
         desc
       };
 

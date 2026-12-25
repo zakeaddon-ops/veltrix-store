@@ -15,6 +15,7 @@ Website ini menggunakan `index.html` dan Vercel Serverless Functions di folder `
 | --- | --- |
 | `OWNER_WHATSAPP` | Nomor WhatsApp untuk chat dan menerima pesanan, gunakan format kode negara seperti `6281234567890`. |
 | `ADMIN_PASSWORD` | Sandi untuk membuka dashboard admin. |
+| `SITE_URL` | URL utama website untuk metadata tautan saat website dibagikan, misalnya `https://toko.example.com`. Gunakan URL HTTPS tanpa path. |
 | `QRIS_API_URL` | URL endpoint provider yang membuat transaksi pembayaran. |
 | `QRIS_API_KEY` | API key provider QRIS. Variabel ini hanya digunakan di server. |
 | `QRIS_AUTH_HEADER` | Opsional. Isi lengkap header `Authorization` jika provider tidak menggunakan format `Bearer`. Jika kosong, server menggunakan `Bearer <QRIS_API_KEY>`. |
@@ -52,7 +53,7 @@ Jangan menaruh API key di `index.html` atau variabel berawalan `NEXT_PUBLIC_`. N
 
 1. Buka halaman **Admin** dari navigasi.
 2. Masukkan sandi yang sudah diset pada `ADMIN_PASSWORD`.
-3. Tambahkan produk dan atur stok melalui formulir dashboard.
+3. Tambahkan produk dan atur stok melalui formulir dashboard. Isi kolom link gambar dengan URL HTTPS yang bisa dibuka publik agar gambar tampil di katalog dan detail produk.
 4. Gunakan tombol **Export** untuk mengunduh data produk dalam `products.json`.
 
 Daftar produk, keranjang, dan favorit saat ini disimpan di penyimpanan browser (`localStorage`). Data tersebut tidak otomatis tersinkron antarperangkat atau browser. Unduh data produk melalui **Export** untuk menyimpan salinannya.
