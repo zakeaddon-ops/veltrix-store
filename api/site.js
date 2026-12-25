@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { readStoreSettings } from "../lib/store-settings.js";
 
 function getSiteUrl(req) {
   const configuredUrl = process.env.SITE_URL;
@@ -35,11 +36,27 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: error.message });
   }
 
+  let storeSettings;
+  try {
+    ({ settings: storeSettings } = await readStoreSettings());
+  } catch {
+    return res.status(502).json({ error: "Pengaturan toko gagal dimuat." });
+  }
+
   const htmlPath = path.join(process.cwd(), "index.html");
   const html = await readFile(htmlPath, "utf8");
-  const escapedSiteUrl = siteUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[char]);
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
-  return res.status(200).send(html.replaceAll("__SITE_URL__", escapedSiteUrl));
+  return res.status(200).send(
+    html
+      .replaceAll("__SITE_URL__", escapeHtml(siteUrl))
+      .replaceAll("__STORE_NAME__", escapeHtml(storeSettings.name)),
+  );
 }

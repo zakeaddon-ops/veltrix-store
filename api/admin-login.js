@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { createAdminSessionCookie } from "../lib/admin-auth.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -42,5 +43,6 @@ export default async function handler(req, res) {
     return res.status(401).json({ ok: false, error: "Sandi admin salah." });
   }
 
+  res.setHeader("Set-Cookie", createAdminSessionCookie(adminPassword));
   return res.status(200).json({ ok: true });
 }

@@ -15,12 +15,16 @@ Website ini menggunakan `index.html` dan Vercel Serverless Functions di folder `
 | --- | --- |
 | `OWNER_WHATSAPP` | Nomor WhatsApp untuk chat dan menerima pesanan, gunakan format kode negara seperti `6281234567890`. |
 | `ADMIN_PASSWORD` | Sandi untuk membuka dashboard admin. |
+| `UPSTASH_REDIS_REST_URL` | URL REST database Upstash Redis untuk menyimpan nama dan logo toko agar dibagikan ke semua pengunjung. |
+| `UPSTASH_REDIS_REST_TOKEN` | Token akses REST Upstash Redis. Simpan sebagai environment variable rahasia di Vercel. |
 | `SITE_URL` | URL utama website untuk metadata tautan saat website dibagikan, misalnya `https://toko.example.com`. Gunakan URL HTTPS tanpa path. |
 | `QRIS_API_URL` | URL endpoint provider yang membuat transaksi pembayaran. |
 | `QRIS_API_KEY` | API key provider QRIS. Variabel ini hanya digunakan di server. |
 | `QRIS_AUTH_HEADER` | Opsional. Isi lengkap header `Authorization` jika provider tidak menggunakan format `Bearer`. Jika kosong, server menggunakan `Bearer <QRIS_API_KEY>`. |
 
 QRIS memerlukan `QRIS_API_URL` dan `QRIS_API_KEY`. Endpoint provider perlu menerima permintaan `POST` berupa JSON dengan jumlah transaksi, mata uang, referensi, deskripsi, dan data pelanggan. Format payload maupun autentikasi bisa berbeda antar-provider; sesuaikan URL dan `QRIS_AUTH_HEADER` dengan dokumentasi provider.
+
+Untuk mengubah nama toko dan logo dari dashboard admin dan menampilkannya ke semua pengunjung, buat database **Upstash Redis** dari Vercel Marketplace. Tambahkan `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN` ke environment variables proyek, lalu redeploy. Setelah itu, gunakan bagian **Pengaturan Nama Toko & Logo** di dashboard. Link logo harus berupa URL HTTPS yang dapat diakses publik. Sesi admin berakhir otomatis setelah delapan jam.
 
 Contoh payload yang dikirim ke provider:
 

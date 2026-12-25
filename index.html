@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veltrix Store — Toko Serba Ada Digital, Fisik, Kuliner &amp; Jasa</title>
-  <meta name="description" content="Veltrix Store: Belanja produk digital, fashion &amp; aksesoris, makanan &amp; minuman, serta jasa kreatif dengan harga terbaik dan checkout mudah via WhatsApp." />
+  <title>__STORE_NAME__ — Toko Serba Ada Digital, Fisik, Kuliner &amp; Jasa</title>
+  <meta name="description" content="__STORE_NAME__: Belanja produk digital, fashion &amp; aksesoris, makanan &amp; minuman, serta jasa kreatif dengan harga terbaik dan checkout mudah via WhatsApp." />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Veltrix Store" />
-  <meta property="og:title" content="Veltrix Store — Digital Store • Fast • Secure • Reliable" />
+  <meta property="og:site_name" content="__STORE_NAME__" />
+  <meta property="og:title" content="__STORE_NAME__ — Digital Store • Fast • Secure • Reliable" />
   <meta property="og:description" content="Pilihan lengkap produk digital, fashion &amp; aksesoris, makanan &amp; minuman, hingga jasa kreatif. Proses cepat &amp; checkout langsung via WhatsApp!" />
   <meta property="og:url" content="__SITE_URL__" />
   <meta property="og:image" content="https://zakeaddon-ops.github.io/veltrix-store/og-preview.png" />
@@ -16,10 +16,10 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1672" />
   <meta property="og:image:height" content="941" />
-  <meta property="og:image:alt" content="Veltrix Store — Belanja Kebutuhanmu di Veltrix Store" />
+  <meta property="og:image:alt" content="__STORE_NAME__ — Belanja kebutuhanmu" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Veltrix Store — Digital Store • Fast • Secure • Reliable" />
+  <meta name="twitter:title" content="__STORE_NAME__ — Digital Store • Fast • Secure • Reliable" />
   <meta name="twitter:description" content="Pilihan lengkap produk digital, fashion &amp; aksesoris, makanan &amp; minuman, hingga jasa kreatif. Proses cepat &amp; checkout langsung via WhatsApp!" />
   <meta name="twitter:image" content="https://zakeaddon-ops.github.io/veltrix-store/og-preview.png" />
 
@@ -184,6 +184,13 @@
       display: grid;
       place-items: center;
       box-shadow: var(--shadow-sm);
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: inherit;
     }
 
     .header-actions {
@@ -1097,12 +1104,13 @@
       <div class="header-inner">
         <div class="brand" onclick="switchView('home')" style="cursor:pointer;">
           <div class="brand-icon" aria-hidden="true">
-            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <img id="storeLogoImage" alt="" hidden />
+            <svg id="storeLogoFallback" class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 6l8 13L20 6" />
               <path d="M9.5 6L12 10.5L14.5 6" />
             </svg>
           </div>
-          <span>Veltrix Store</span>
+          <span id="storeNameHeader">__STORE_NAME__</span>
         </div>
         <div class="header-actions">
           <button class="icon-circle-btn" onclick="switchView('wishlist')" title="Favorit" aria-label="Favorit">
@@ -1153,7 +1161,7 @@
             </span>
           </div>
           <h1 class="hero-title">
-            Belanja Kebutuhanmu di <span class="highlight-pill">Veltrix Store</span>
+            Belanja Kebutuhanmu di <span class="highlight-pill">__STORE_NAME__</span>
           </h1>
           <p class="hero-desc">
             Pilihan lengkap produk digital, fashion &amp; aksesoris, makanan &amp; minuman, hingga jasa kreatif. Stok diperbarui langsung dan bisa langsung checkout lewat WhatsApp!
@@ -1264,7 +1272,7 @@
             Keranjang &amp; <span class="highlight-pill mint">Checkout WhatsApp</span>
           </h2>
           <p class="hero-desc" style="margin-bottom:0;">
-            Periksa pesananmu, masukkan kode promo <strong>TOKO10</strong> untuk diskon 10%, lalu kirim pesanan langsung ke WhatsApp Admin Veltrix Store.
+            Periksa pesananmu, masukkan kode promo <strong>TOKO10</strong> untuk diskon 10%, lalu kirim pesanan langsung ke WhatsApp Admin <span>__STORE_NAME__</span>.
           </p>
         </div>
       </div>
@@ -1367,7 +1375,7 @@
               Panduan &amp; <span class="highlight-pill mint">Informasi Toko</span>
             </h2>
             <p class="hero-desc" style="margin-bottom:0;">
-              Cara belanja, metode pembayaran, estimasi pengiriman, dan garansi di Veltrix Store.
+              Cara belanja, metode pembayaran, estimasi pengiriman, dan garansi di <span>__STORE_NAME__</span>.
             </p>
           </div>
           <button class="pill-btn yellow" onclick="switchView('home')">
@@ -1391,7 +1399,7 @@
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">
-              <span>Bagaimana cara memesan produk di Veltrix Store?</span>
+              <span>Bagaimana cara memesan produk di __STORE_NAME__?</span>
               <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="faq-a">
@@ -1436,7 +1444,7 @@
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
             </svg>
-            Keunggulan Belanja di Veltrix Store
+            Keunggulan Belanja di __STORE_NAME__
           </span>
         </div>
         <ul class="benefit-list">
@@ -1476,7 +1484,7 @@
           </div>
           <form class="form-body" onsubmit="handleAdminLogin(event)">
             <p style="font-size:0.84rem; color:var(--ink-muted); line-height:1.5;">
-              Masukkan sandi admin dari Environment Variable (<code>ADMIN_PASSWORD</code>) untuk mengakses Dashboard Admin Veltrix Store.
+              Masukkan sandi admin dari Environment Variable (<code>ADMIN_PASSWORD</code>) untuk mengakses Dashboard Admin <span>__STORE_NAME__</span>.
             </p>
             <div class="env-status-row" id="envStatusRowLogin">
               <span class="stat-pill">Memeriksa Environment Variable...</span>
@@ -1506,7 +1514,7 @@
                 <span class="status-badge mint">DASHBOARD PANEL</span>
               </div>
               <h2 class="hero-title" style="margin-bottom:4px;">
-                Dashboard <span class="highlight-pill">Veltrix Store</span>
+                Dashboard <span class="highlight-pill">__STORE_NAME__</span>
               </h2>
               <p class="hero-desc" style="margin-bottom:0;">
                 Tambah produk baru, kelola stok, dan pantau status Environment Variable Vercel.
@@ -1517,6 +1525,26 @@
               <button class="pill-btn pink" onclick="logoutAdmin()">Keluar</button>
             </div>
           </div>
+        </div>
+
+        <div class="neo-card section-card">
+          <div class="section-header mint">
+            <span class="section-title-group">Pengaturan Nama Toko &amp; Logo</span>
+          </div>
+          <form class="form-body" onsubmit="saveStoreSettings(event)">
+            <div class="form-group">
+              <label for="storeNameInput">Nama Toko</label>
+              <input class="neo-input" id="storeNameInput" type="text" maxlength="60" required />
+            </div>
+            <div class="form-group">
+              <label for="storeLogoInput">Link Logo (Opsional)</label>
+              <input class="neo-input" id="storeLogoInput" type="url" placeholder="https://contoh.com/logo.png" />
+            </div>
+            <p id="storeSettingsStatus" style="font-size:0.8rem; color:var(--ink-muted); line-height:1.5;">
+              Menyiapkan penyimpanan pengaturan toko...
+            </p>
+            <button type="submit" class="btn-checkout" style="background:var(--mint);">Simpan Pengaturan Toko</button>
+          </form>
         </div>
 
         <div class="admin-stats-grid">
@@ -1714,7 +1742,7 @@
       </div>
       <div class="modal-body" style="display:grid; gap:12px;">
         <p style="font-size:0.86rem; color:var(--ink-muted); line-height:1.5;">
-          Butuh bantuan memilih produk, tanya stok grosir, atau konsultasi jasa kreatif? Hubungi admin Veltrix Store langsung lewat WhatsApp!
+          Butuh bantuan memilih produk, tanya stok grosir, atau konsultasi jasa kreatif? Hubungi admin <span>__STORE_NAME__</span> langsung lewat WhatsApp!
         </p>
         <div class="summary-box">
           <div class="summary-line"><span>Jam Layanan</span><strong>08.00 – 22.00 WIB</strong></div>
@@ -1737,6 +1765,8 @@
 
   <script>
     let STORE_WHATSAPP = "6281234567890";
+    let STORE_SETTINGS = { name: "Veltrix Store", logoUrl: "" };
+    let CURRENT_STORE_NAME = "Veltrix Store";
     let envStatus = { mode: "checking", hasOwnerWhatsapp: false, hasAdminPassword: false, hasQrisConfig: false, hasQrisApiKey: false, hasQrisApiUrl: false };
     let isAdminLoggedIn = sessionStorage.getItem("veltrix_admin_auth") === "1";
 
@@ -1879,7 +1909,7 @@
         grid.innerHTML = `<div class="neo-card empty-state" style="grid-column: 1 / -1;">
           <div class="empty-icon-box">${SVG_ICONS.bag}</div>
           <strong style="font-size:1rem; color:var(--ink);">Toko masih kosong</strong>
-          <p style="font-size:0.84rem; margin:6px 0 14px;">Belum ada produk yang ditampilkan saat ini. Produk akan segera hadir di Veltrix Store!</p>
+          <p style="font-size:0.84rem; margin:6px 0 14px;">Belum ada produk yang ditampilkan saat ini. Produk akan segera hadir di ${escapeHtml(STORE_SETTINGS.name)}!</p>
           <button class="pill-btn mint" onclick="openCSModal()">${SVG_ICONS.chat} Hubungi Admin (WA)</button>
         </div>`;
         return;
@@ -2053,7 +2083,7 @@
       const total = Math.max(0, subtotal - discount);
 
       const message =
-`Halo Admin *Veltrix Store*, saya ingin memesan:
+`Halo Admin *${STORE_SETTINGS.name}*, saya ingin memesan:
 
 *Daftar Pesanan:*
 ${lines.join("\n")}
@@ -2098,7 +2128,7 @@ Mohon konfirmasinya ya, terima kasih!`;
             amount,
             currency: "IDR",
             reference: `VELTRIX-${Date.now()}`,
-            description: "Pembayaran Veltrix Store",
+            description: `Pembayaran ${STORE_SETTINGS.name}`,
             customer: { name, phone: wa, note },
           }),
         });
@@ -2254,7 +2284,70 @@ Mohon konfirmasinya ya, terima kasih!`;
         displayEl.textContent = "+" + STORE_WHATSAPP;
       }
       if (linkEl) {
-        linkEl.href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent("Halo Owner Veltrix Store, saya ingin bertanya tentang produk.")}`;
+        linkEl.href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(`Halo Owner ${STORE_SETTINGS.name}, saya ingin bertanya tentang produk.`)}`;
+      }
+    }
+
+    function applyStoreSettings(settings) {
+      const nextName = String(settings.name || "Veltrix Store").trim() || "Veltrix Store";
+      const imageUrl = getProductImageUrl(settings.logoUrl);
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        if (textNode.parentElement?.closest("script, style")) continue;
+        textNode.textContent = textNode.textContent.replaceAll(CURRENT_STORE_NAME, nextName);
+      }
+
+      CURRENT_STORE_NAME = nextName;
+      STORE_SETTINGS = { name: nextName, logoUrl: imageUrl };
+      document.title = `${nextName} — Toko Serba Ada Digital, Fisik, Kuliner & Jasa`;
+      document.querySelector('meta[name="description"]').content =
+        `${nextName}: Belanja produk digital, fashion & aksesoris, makanan & minuman, jasa kreatif, dan lainnya.`;
+      document.querySelector('meta[property="og:site_name"]').content = nextName;
+      document.querySelector('meta[property="og:title"]').content =
+        `${nextName} — Digital Store • Fast • Secure • Reliable`;
+      document.querySelector('meta[name="twitter:title"]').content =
+        `${nextName} — Digital Store • Fast • Secure • Reliable`;
+      document.querySelector('meta[property="og:image:alt"]').content =
+        `${nextName} — Belanja kebutuhanmu`;
+
+      const logoImage = document.getElementById("storeLogoImage");
+      const logoFallback = document.getElementById("storeLogoFallback");
+      if (imageUrl) {
+        logoImage.src = imageUrl;
+        logoImage.hidden = false;
+        logoFallback.hidden = true;
+        logoImage.onerror = () => {
+          logoImage.hidden = true;
+          logoFallback.hidden = false;
+        };
+      } else {
+        logoImage.removeAttribute("src");
+        logoImage.hidden = true;
+        logoFallback.hidden = false;
+      }
+
+      const nameInput = document.getElementById("storeNameInput");
+      const logoInput = document.getElementById("storeLogoInput");
+      if (nameInput) nameInput.value = nextName;
+      if (logoInput) logoInput.value = imageUrl;
+      updateOwnerWhatsappUI();
+    }
+
+    async function loadStoreSettings() {
+      const status = document.getElementById("storeSettingsStatus");
+      try {
+        const response = await fetch("/api/store-settings", { cache: "no-store" });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Pengaturan toko gagal dimuat.");
+        applyStoreSettings(data.settings);
+        if (status) {
+          status.textContent = data.storageAvailable
+            ? "Perubahan tersimpan untuk semua pengunjung."
+            : "Tambahkan UPSTASH_REDIS_REST_URL dan UPSTASH_REDIS_REST_TOKEN di Vercel agar perubahan tersimpan untuk semua pengunjung.";
+        }
+      } catch (error) {
+        if (status) status.textContent = error.message || "Pengaturan toko gagal dimuat.";
       }
     }
 
@@ -2272,6 +2365,43 @@ Mohon konfirmasinya ya, terima kasih!`;
         envStatus = { mode: "static", hasOwnerWhatsapp: false, hasAdminPassword: false, hasQrisConfig: false, hasQrisApiKey: false, hasQrisApiUrl: false };
       }
       renderEnvIndicators();
+      await loadStoreSettings();
+    }
+
+    async function saveStoreSettings(e) {
+      e.preventDefault();
+      const name = document.getElementById("storeNameInput").value.trim();
+      const logoInput = document.getElementById("storeLogoInput").value.trim();
+      const logoUrl = logoInput ? getProductImageUrl(logoInput) : "";
+      const status = document.getElementById("storeSettingsStatus");
+      if (!name || name.length > 60) {
+        showToast("Nama toko wajib diisi dan maksimal 60 karakter.");
+        return;
+      }
+      if (logoInput && !logoUrl) {
+        showToast("Gunakan link logo HTTPS yang valid.");
+        return;
+      }
+
+      const submitButton = e.currentTarget.querySelector("button[type='submit']");
+      submitButton.disabled = true;
+      try {
+        const response = await fetch("/api/store-settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, logoUrl }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Pengaturan toko gagal disimpan.");
+        applyStoreSettings(data.settings);
+        if (status) status.textContent = "Nama toko dan logo sudah diperbarui untuk semua pengunjung.";
+        showToast("Pengaturan toko berhasil disimpan.");
+      } catch (error) {
+        if (status) status.textContent = error.message || "Pengaturan toko gagal disimpan.";
+        showToast(error.message || "Pengaturan toko gagal disimpan.");
+      } finally {
+        submitButton.disabled = false;
+      }
     }
 
     function renderEnvIndicators() {
@@ -2336,10 +2466,17 @@ Mohon konfirmasinya ya, terima kasih!`;
       }
     }
 
-    function logoutAdmin() {
+    async function logoutAdmin() {
+      let message = "Keluar dari Dashboard Admin";
+      try {
+        const response = await fetch("/api/admin-logout", { method: "POST" });
+        if (!response.ok) throw new Error("Sesi server gagal ditutup.");
+      } catch (error) {
+        message = error.message || "Sesi admin gagal ditutup.";
+      }
       isAdminLoggedIn = false;
       sessionStorage.removeItem("veltrix_admin_auth");
-      showToast("Keluar dari Dashboard Admin");
+      showToast(message);
       renderAdminView();
     }
 
