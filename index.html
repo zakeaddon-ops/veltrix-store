@@ -6,7 +6,6 @@
   <title>Veltrix Store — Toko Serba Ada Digital, Fisik, Kuliner &amp; Jasa</title>
   <meta name="description" content="Veltrix Store: Belanja produk digital, fashion &amp; aksesoris, makanan &amp; minuman, serta jasa kreatif dengan harga terbaik dan checkout mudah via WhatsApp." />
 
-  <!-- Open Graph / Link Preview (WhatsApp, Telegram, Facebook, Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Veltrix Store" />
   <meta property="og:title" content="Veltrix Store — Digital Store • Fast • Secure • Reliable" />
@@ -18,7 +17,6 @@
   <meta property="og:image:height" content="941" />
   <meta property="og:image:alt" content="Veltrix Store — Belanja Kebutuhanmu di Veltrix Store" />
 
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Veltrix Store — Digital Store • Fast • Secure • Reliable" />
   <meta name="twitter:description" content="Pilihan lengkap produk digital, fashion &amp; aksesoris, makanan &amp; minuman, hingga jasa kreatif. Proses cepat &amp; checkout langsung via WhatsApp!" />
@@ -118,7 +116,6 @@
       padding: 14px 14px 24px;
     }
 
-    /* Neo-brutalist card base */
     .neo-card {
       background: var(--surface);
       border: var(--border);
@@ -135,7 +132,6 @@
       border-bottom: 1.5px solid var(--ink);
     }
 
-    /* Top Capsule Header */
     .top-header {
       position: sticky;
       top: 10px;
@@ -268,7 +264,6 @@
       place-items: center;
     }
 
-    /* Hero Banner */
     .hero-card {
       margin-bottom: 16px;
     }
@@ -376,7 +371,6 @@
       gap: 8px;
     }
 
-    /* Search & Filter Toolbar */
     .toolbar-card {
       padding: 14px;
       margin-bottom: 16px;
@@ -455,7 +449,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Product Grid */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -632,7 +625,6 @@
       background: var(--pink);
     }
 
-    /* Views */
     .view-section {
       display: none;
       animation: fadeIn 0.18s ease;
@@ -647,7 +639,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Info / Panduan / FAQ */
     .section-card {
       margin-bottom: 16px;
     }
@@ -732,7 +723,6 @@
       flex-shrink: 0;
     }
 
-    /* Cart & Checkout */
     .cart-layout {
       display: grid;
       gap: 16px;
@@ -872,7 +862,6 @@
       box-shadow: none;
     }
 
-    /* Floating Bottom Nav */
     .bottom-nav-wrap {
       position: fixed;
       bottom: 14px;
@@ -944,7 +933,6 @@
     .nav-icon.c-yellow { background: var(--yellow); }
     .nav-icon.c-pink { background: var(--pink); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -973,7 +961,6 @@
       padding: 16px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 74px;
@@ -1018,7 +1005,6 @@
       color: var(--ink);
     }
 
-    /* Admin Panel & Dashboard */
     .admin-login-wrap {
       max-width: 440px;
       margin: 24px auto;
@@ -1098,7 +1084,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Capsule Header -->
     <header class="top-header">
       <div class="header-inner">
         <div class="brand" onclick="switchView('home')" style="cursor:pointer;">
@@ -1139,9 +1124,7 @@
       </div>
     </header>
 
-    <!-- VIEW: HOME / KATALOG -->
     <main id="view-home" class="view-section active">
-      <!-- Hero Card -->
       <section class="neo-card hero-card">
         <div class="rainbow-strip"></div>
         <div class="hero-body">
@@ -1190,7 +1173,6 @@
         </div>
       </section>
 
-      <!-- Search & Category Toolbar -->
       <section class="neo-card toolbar-card">
         <div class="search-row">
           <div class="search-box">
@@ -1240,11 +1222,9 @@
         </div>
       </section>
 
-      <!-- Product Grid -->
       <section class="product-grid" id="productGrid"></section>
     </main>
 
-    <!-- VIEW: WISHLIST / FAVORIT -->
     <section id="view-wishlist" class="view-section">
       <div class="neo-card section-card">
         <div class="section-header pink">
@@ -1267,7 +1247,6 @@
       </div>
     </section>
 
-    <!-- VIEW: KERANJANG & CHECKOUT -->
     <section id="view-cart" class="view-section">
       <div class="neo-card hero-card">
         <div class="rainbow-strip"></div>
@@ -1370,7 +1349,6 @@
       </div>
     </section>
 
-    <!-- VIEW: PANDUAN & FAQ -->
     <section id="view-guide" class="view-section">
       <div class="neo-card hero-card">
         <div class="rainbow-strip"></div>
@@ -1475,9 +1453,7 @@
       </div>
     </section>
 
-    <!-- VIEW: ADMIN LOGIN & DASHBOARD -->
     <section id="view-admin" class="view-section">
-      <!-- Login Admin Panel -->
       <div id="adminLoginBox" class="admin-login-wrap">
         <div class="neo-card">
           <div class="section-header yellow">
@@ -1511,7 +1487,6 @@
         </div>
       </div>
 
-      <!-- Dashboard Admin (after login) -->
       <div id="adminDashboardBox" style="display:none;">
         <div class="neo-card hero-card">
           <div class="rainbow-strip"></div>
@@ -1559,7 +1534,6 @@
         </div>
 
         <div class="admin-grid">
-          <!-- Form Tambah Produk -->
           <div class="neo-card section-card">
             <div class="section-header yellow">
               <span class="section-title-group">
@@ -1610,7 +1584,6 @@
             </form>
           </div>
 
-          <!-- Daftar Produk Admin -->
           <div class="neo-card section-card">
             <div class="section-header mint">
               <span class="section-title-group">
@@ -1631,7 +1604,6 @@
     </section>
   </div>
 
-  <!-- Floating Bottom Navigation -->
   <nav class="bottom-nav-wrap" aria-label="Navigasi Utama">
     <div class="bottom-nav">
       <button class="nav-item" id="nav-guide" onclick="switchView('guide')">
@@ -1678,7 +1650,6 @@
     </div>
   </nav>
 
-  <!-- Product Detail Modal -->
   <div class="modal-backdrop" id="detailModal" onclick="closeModalOnBackdrop(event, 'detailModal')">
     <div class="modal-box">
       <div class="section-header yellow">
@@ -1693,7 +1664,6 @@
     </div>
   </div>
 
-  <!-- QRIS Payment Modal -->
   <div class="modal-backdrop" id="qrisModal" onclick="closeModalOnBackdrop(event, 'qrisModal')">
     <div class="modal-box" style="max-width:420px;">
       <div class="section-header mint">
@@ -1714,7 +1684,6 @@
     </div>
   </div>
 
-  <!-- Chat CS / Order Preview Modal -->
   <div class="modal-backdrop" id="csModal" onclick="closeModalOnBackdrop(event, 'csModal')">
     <div class="modal-box">
       <div class="section-header pink">
@@ -1751,7 +1720,6 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
@@ -2450,7 +2418,6 @@ Mohon konfirmasinya ya, terima kasih!`;
       `).join("");
     }
 
-    // Init
     updateBadges();
     renderProducts();
     updateOwnerWhatsappUI();

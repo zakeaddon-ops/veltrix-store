@@ -24,7 +24,6 @@ export default function handler(req, res) {
     process.env.PAYMENT_API_URL ||
     "";
 
-  // Normalisasi nomor WA (hapus +, spasi, tanda hubung; ubah 08... menjadi 628...)
   let normalizedWa = rawOwnerWa.replace(/[^\d]/g, "");
   if (normalizedWa.startsWith("0")) {
     normalizedWa = "62" + normalizedWa.slice(1);
