@@ -895,17 +895,23 @@
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
+      max-width: calc(100vw - 20px);
+      overflow-x: auto;
       background: var(--surface);
       border: var(--border);
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-lg);
+      scrollbar-width: none;
     }
+
+    .bottom-nav::-webkit-scrollbar { display: none; }
 
     .nav-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
+      flex: 0 0 auto;
       background: none;
       border: none;
       padding: 4px 8px;
@@ -1484,22 +1490,33 @@
           </div>
           <form class="form-body" onsubmit="handleAdminLogin(event)">
             <p style="font-size:0.84rem; color:var(--ink-muted); line-height:1.5;">
-              Masukkan sandi admin dari Environment Variable (<code>ADMIN_PASSWORD</code>) untuk mengakses Dashboard Admin <span>__STORE_NAME__</span>.
+              Masuk menggunakan metode yang diaktifkan pemilik website.
             </p>
             <div class="env-status-row" id="envStatusRowLogin">
               <span class="stat-pill">Memeriksa Environment Variable...</span>
             </div>
-            <div class="form-group">
-              <label for="adminPasswordInput">Sandi Dashboard Admin</label>
-              <input class="neo-input" id="adminPasswordInput" type="password" placeholder="Masukkan sandi admin..." required />
+            <div id="adminPasswordLoginFields">
+              <div class="form-group">
+                <label for="adminUsernameInput">Username Admin</label>
+                <input class="neo-input" id="adminUsernameInput" type="text" autocomplete="username" placeholder="admin" value="admin" required />
+              </div>
+              <div class="form-group">
+                <label for="adminPasswordInput">Password Dashboard Admin</label>
+                <input class="neo-input" id="adminPasswordInput" type="password" autocomplete="current-password" placeholder="Masukkan password admin..." required />
+              </div>
+              <button id="adminPasswordLoginButton" type="submit" class="pill-btn primary" style="width:100%; justify-content:center; padding:11px; font-size:0.88rem;">
+                Masuk dengan Username &amp; Password
+              </button>
             </div>
             <div id="adminLoginError" style="display:none; font-size:0.8rem; font-weight:700; color:#dc2626; background:var(--red-soft); border:1.5px solid var(--ink); border-radius:10px; padding:8px 10px;"></div>
-            <button type="submit" class="pill-btn primary" style="width:100%; justify-content:center; padding:11px; font-size:0.88rem;">
-              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>
-              </svg>
-              Masuk ke Dashboard Admin
+            <button id="adminGoogleLoginButton" type="button" class="pill-btn" style="width:100%; justify-content:center; padding:11px;" hidden onclick="handleAdminOAuthLogin('google')">
+              Masuk Admin dengan Google
             </button>
+            <button id="adminGithubLoginButton" type="button" class="pill-btn" style="width:100%; justify-content:center; padding:11px;" hidden onclick="handleAdminOAuthLogin('github')">
+              Masuk Admin dengan GitHub
+            </button>
+            <div id="adminOAuthLoginError" style="display:none; font-size:0.8rem; font-weight:700; color:#dc2626; background:var(--red-soft); border:1.5px solid var(--ink); border-radius:10px; padding:8px 10px;"></div>
+            <div id="adminLoginSetupMessage" style="display:none; font-size:0.8rem; color:var(--ink-muted); line-height:1.5;"></div>
           </form>
         </div>
       </div>
@@ -1539,6 +1556,15 @@
             <div class="form-group">
               <label for="storeLogoInput">Link Logo (Opsional)</label>
               <input class="neo-input" id="storeLogoInput" type="url" placeholder="https://contoh.com/logo.png" />
+            </div>
+            <div style="display:grid; gap:8px; padding:12px; border:1.5px solid var(--ink); border-radius:12px;">
+              <strong>Metode Login Admin</strong>
+              <label><input id="adminLoginProviderPassword" type="checkbox" /> Username dan password</label>
+              <label><input id="adminLoginProviderGoogle" type="checkbox" /> Google</label>
+              <label><input id="adminLoginProviderGithub" type="checkbox" /> GitHub</label>
+              <span style="font-size:0.78rem; color:var(--ink-muted); line-height:1.4;">
+                OAuth perlu dikonfigurasi di Supabase. Akun admin OAuth dibatasi oleh daftar ADMIN_EMAILS di Vercel.
+              </span>
             </div>
             <p id="storeSettingsStatus" style="font-size:0.8rem; color:var(--ink-muted); line-height:1.5;">
               Menyiapkan penyimpanan pengaturan toko...
@@ -1643,6 +1669,59 @@
         </div>
       </div>
     </section>
+
+    <section id="view-profile" class="view-section">
+      <div class="neo-card hero-card">
+        <div class="rainbow-strip"></div>
+        <div class="hero-body">
+          <div class="status-row">
+            <span class="status-badge dark">PROFIL PELANGGAN</span>
+          </div>
+          <h2 class="hero-title">Profil &amp; Akun</h2>
+          <p class="hero-desc">Masuk dengan Google atau email dan password untuk mengelola profil pelanggan.</p>
+        </div>
+      </div>
+      <div id="profileSetupWarning" class="neo-card section-card" style="padding:18px;">
+        <strong>Login belum diaktifkan</strong>
+        <p style="font-size:0.84rem; line-height:1.5; margin-top:6px;">
+          Pemilik toko perlu mengatur Supabase Auth dan environment variable Supabase di Vercel sebelum login tersedia.
+        </p>
+      </div>
+      <div id="profileAuthPanel" class="neo-card section-card" style="display:none;">
+        <div class="section-header yellow">
+          <span id="profileAuthTitle">Masuk ke akun</span>
+        </div>
+        <div class="modal-body">
+          <button id="profileGoogleLoginButton" type="button" class="pill-btn" style="width:100%; justify-content:center;" onclick="handleGoogleCustomerLogin()">
+            Lanjutkan dengan Google
+          </button>
+        </div>
+        <form class="form-body" onsubmit="handleCustomerAuth(event)">
+          <div class="form-group" id="profileUsernameGroup" style="display:none;">
+            <label for="profileUsername">Nama pengguna</label>
+            <input class="neo-input" id="profileUsername" type="text" maxlength="40" autocomplete="nickname" />
+          </div>
+          <div class="form-group">
+            <label for="profileEmail">Email</label>
+            <input class="neo-input" id="profileEmail" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="profilePassword">Password</label>
+            <input class="neo-input" id="profilePassword" type="password" minlength="6" autocomplete="current-password" required />
+          </div>
+          <button id="profilePasswordButton" type="submit" class="btn-checkout">Masuk</button>
+        </form>
+        <div class="modal-body" style="display:grid; gap:10px;">
+          <button id="profileAuthModeToggle" type="button" class="pill-btn mint" style="justify-content:center;" onclick="toggleCustomerAuthMode()">Belum punya akun? Daftar</button>
+          <div id="profileAuthMessage" style="display:none; font-size:0.82rem; line-height:1.5;"></div>
+        </div>
+      </div>
+      <div id="profileAccountPanel" class="neo-card section-card" style="display:none; padding:18px;">
+        <h3 id="profileDisplayName" style="font-size:1.05rem;">Profil</h3>
+        <p id="profileAccountEmail" style="font-size:0.84rem; color:var(--ink-muted); margin:6px 0 14px;"></p>
+        <button type="button" class="pill-btn pink" onclick="signOutCustomer()">Keluar dari akun</button>
+      </div>
+    </section>
   </div>
 
   <nav class="bottom-nav-wrap" aria-label="Navigasi Utama">
@@ -1679,6 +1758,14 @@
           </svg>
         </span>
         <span>Keranjang</span>
+      </button>
+      <button class="nav-item" id="nav-profile" onclick="switchView('profile')">
+        <span class="nav-icon c-blue">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+        </span>
+        <span>Profil</span>
       </button>
       <button class="nav-item" onclick="openCSModal()">
         <span class="nav-icon c-pink">
@@ -1765,8 +1852,17 @@
 
   <script>
     let STORE_WHATSAPP = "6281234567890";
-    let STORE_SETTINGS = { name: "Veltrix Store", logoUrl: "" };
+    let STORE_SETTINGS = {
+      name: "Veltrix Store",
+      logoUrl: "",
+      adminLoginProviders: { password: true, google: false, github: false },
+    };
     let CURRENT_STORE_NAME = "Veltrix Store";
+    let SUPABASE_CONFIG = null;
+    let supabaseClient = null;
+    let adminLoginEnvironment = { hasPassword: false, hasOAuth: false };
+    let isCustomerRegisterMode = false;
+    let adminOAuthLoginInProgress = false;
     let envStatus = { mode: "checking", hasOwnerWhatsapp: false, hasAdminPassword: false, hasQrisConfig: false, hasQrisApiKey: false, hasQrisApiUrl: false };
     let isAdminLoggedIn = sessionStorage.getItem("veltrix_admin_auth") === "1";
 
@@ -2291,6 +2387,11 @@ Mohon konfirmasinya ya, terima kasih!`;
     function applyStoreSettings(settings) {
       const nextName = String(settings.name || "Veltrix Store").trim() || "Veltrix Store";
       const imageUrl = getProductImageUrl(settings.logoUrl);
+      const providers = settings.adminLoginProviders || {
+        password: true,
+        google: false,
+        github: false,
+      };
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let textNode;
       while ((textNode = walker.nextNode())) {
@@ -2299,7 +2400,7 @@ Mohon konfirmasinya ya, terima kasih!`;
       }
 
       CURRENT_STORE_NAME = nextName;
-      STORE_SETTINGS = { name: nextName, logoUrl: imageUrl };
+      STORE_SETTINGS = { name: nextName, logoUrl: imageUrl, adminLoginProviders: providers };
       document.title = `${nextName} — Toko Serba Ada Digital, Fisik, Kuliner & Jasa`;
       document.querySelector('meta[name="description"]').content =
         `${nextName}: Belanja produk digital, fashion & aksesoris, makanan & minuman, jasa kreatif, dan lainnya.`;
@@ -2331,7 +2432,14 @@ Mohon konfirmasinya ya, terima kasih!`;
       const logoInput = document.getElementById("storeLogoInput");
       if (nameInput) nameInput.value = nextName;
       if (logoInput) logoInput.value = imageUrl;
+      const passwordProvider = document.getElementById("adminLoginProviderPassword");
+      const googleProvider = document.getElementById("adminLoginProviderGoogle");
+      const githubProvider = document.getElementById("adminLoginProviderGithub");
+      if (passwordProvider) passwordProvider.checked = providers.password;
+      if (googleProvider) googleProvider.checked = providers.google;
+      if (githubProvider) githubProvider.checked = providers.github;
       updateOwnerWhatsappUI();
+      renderAdminLoginMethods();
     }
 
     async function loadStoreSettings() {
@@ -2349,6 +2457,7 @@ Mohon konfirmasinya ya, terima kasih!`;
       } catch (error) {
         if (status) status.textContent = error.message || "Pengaturan toko gagal dimuat.";
       }
+      renderAdminLoginMethods();
     }
 
     async function loadEnvConfig() {
@@ -2357,6 +2466,13 @@ Mohon konfirmasinya ya, terima kasih!`;
         if (!resp.ok) throw new Error("API unavailable");
         const data = await resp.json();
         envStatus = data;
+        SUPABASE_CONFIG = data.hasSupabaseAuth
+          ? { url: data.supabaseUrl, anonKey: data.supabaseAnonKey }
+          : null;
+        adminLoginEnvironment = {
+          hasPassword: data.hasAdminPassword,
+          hasOAuth: data.hasAdminOAuthLogin,
+        };
         if (data.ownerWhatsapp) {
           STORE_WHATSAPP = data.ownerWhatsapp;
           updateOwnerWhatsappUI();
@@ -2365,7 +2481,253 @@ Mohon konfirmasinya ya, terima kasih!`;
         envStatus = { mode: "static", hasOwnerWhatsapp: false, hasAdminPassword: false, hasQrisConfig: false, hasQrisApiKey: false, hasQrisApiUrl: false };
       }
       renderEnvIndicators();
+      if (SUPABASE_CONFIG) {
+        initializeSupabaseAuth();
+      } else {
+        updateAuthAvailability(false);
+      }
       await loadStoreSettings();
+      renderAdminLoginMethods();
+    }
+
+    function updateAuthAvailability(enabled, message = "") {
+      const warning = document.getElementById("profileSetupWarning");
+      const panel = document.getElementById("profileAuthPanel");
+      if (warning) {
+        warning.style.display = enabled ? "none" : "block";
+        if (message) warning.querySelector("p").textContent = message;
+      }
+      if (panel) panel.style.display = enabled ? "block" : "none";
+    }
+
+    function updateCustomerProfile(user) {
+      const signInPanel = document.getElementById("profileAuthPanel");
+      const profilePanel = document.getElementById("profileAccountPanel");
+      if (!signInPanel || !profilePanel) return;
+      signInPanel.style.display = user ? "none" : (supabaseClient ? "block" : "none");
+      profilePanel.style.display = user ? "block" : "none";
+      if (user) {
+        const displayName = user.user_metadata?.username ||
+          user.user_metadata?.full_name ||
+          user.user_metadata?.name ||
+          user.email ||
+          "Pelanggan";
+        document.getElementById("profileDisplayName").textContent = displayName;
+        document.getElementById("profileAccountEmail").textContent = user.email || "";
+        if (localStorage.getItem("veltrix_auth_redirect") === "profile") {
+          localStorage.removeItem("veltrix_auth_redirect");
+          switchView("profile");
+        }
+      }
+    }
+
+    function showProfileAuthMessage(message, isError = true) {
+      const box = document.getElementById("profileAuthMessage");
+      if (!box) return;
+      box.textContent = message;
+      box.style.display = message ? "block" : "none";
+      box.style.color = isError ? "#dc2626" : "var(--ink)";
+    }
+
+    async function initializeSupabaseAuth() {
+      try {
+        const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm");
+        supabaseClient = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        });
+        updateAuthAvailability(true);
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+          updateCustomerProfile(session?.user || null);
+          if (session?.access_token) {
+            setTimeout(() => completePendingAdminOAuthLogin(session), 0);
+          }
+        });
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        updateCustomerProfile(data.session?.user || null);
+        if (data.session?.access_token) await completePendingAdminOAuthLogin(data.session);
+        renderAdminLoginMethods();
+      } catch (error) {
+        updateAuthAvailability(false, error.message || "Supabase Auth gagal dimuat.");
+        supabaseClient = null;
+        renderAdminLoginMethods();
+      }
+    }
+
+    async function handleCustomerAuth(e) {
+      e.preventDefault();
+      if (!supabaseClient) {
+        showProfileAuthMessage("Login belum dikonfigurasi.");
+        return;
+      }
+
+      const email = document.getElementById("profileEmail").value.trim();
+      const password = document.getElementById("profilePassword").value;
+      showProfileAuthMessage("");
+      try {
+        if (isCustomerRegisterMode) {
+          const username = document.getElementById("profileUsername").value.trim();
+          if (!username) {
+            showProfileAuthMessage("Nama pengguna wajib diisi.");
+            return;
+          }
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: { data: { username } },
+          });
+          if (error) throw error;
+          if (data.session) {
+            updateCustomerProfile(data.user);
+            showToast("Akun berhasil dibuat.");
+          } else {
+            showProfileAuthMessage("Pendaftaran berhasil. Periksa email untuk konfirmasi akun.", false);
+          }
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          updateCustomerProfile(data.user);
+          showToast("Berhasil masuk ke akun.");
+        }
+      } catch (error) {
+        showProfileAuthMessage(error.message || "Login gagal.");
+      }
+    }
+
+    function toggleCustomerAuthMode() {
+      isCustomerRegisterMode = !isCustomerRegisterMode;
+      const usernameGroup = document.getElementById("profileUsernameGroup");
+      const usernameInput = document.getElementById("profileUsername");
+      usernameGroup.style.display = isCustomerRegisterMode ? "block" : "none";
+      usernameInput.required = isCustomerRegisterMode;
+      document.getElementById("profileAuthTitle").textContent =
+        isCustomerRegisterMode ? "Buat akun" : "Masuk ke akun";
+      document.getElementById("profilePasswordButton").textContent =
+        isCustomerRegisterMode ? "Daftar dengan Email" : "Masuk";
+      document.getElementById("profileAuthModeToggle").textContent =
+        isCustomerRegisterMode ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
+      showProfileAuthMessage("");
+    }
+
+    async function startOAuthLogin(provider, isAdmin = false) {
+      if (!supabaseClient) {
+        if (isAdmin) showToast("Supabase Auth belum dikonfigurasi.");
+        else showProfileAuthMessage("Supabase Auth belum dikonfigurasi.");
+        return;
+      }
+
+      if (isAdmin) {
+        localStorage.removeItem("veltrix_auth_redirect");
+        localStorage.setItem("veltrix_admin_oauth_provider", provider);
+      } else {
+        localStorage.removeItem("veltrix_admin_oauth_provider");
+        localStorage.setItem("veltrix_auth_redirect", "profile");
+      }
+
+      try {
+        const options = { redirectTo: `${window.location.origin}/` };
+        if (provider === "google") {
+          options.queryParams = { prompt: "select_account" };
+        }
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider,
+          options,
+        });
+        if (error) throw error;
+      } catch (error) {
+        if (isAdmin) {
+          localStorage.removeItem("veltrix_admin_oauth_provider");
+          const errorBox = document.getElementById("adminOAuthLoginError");
+          errorBox.textContent = error.message;
+          errorBox.style.display = "block";
+        } else {
+          localStorage.removeItem("veltrix_auth_redirect");
+          showProfileAuthMessage(error.message || "Login Google gagal.");
+        }
+      }
+    }
+
+    function handleGoogleCustomerLogin() {
+      return startOAuthLogin("google");
+    }
+
+    function handleAdminOAuthLogin(provider) {
+      return startOAuthLogin(provider, true);
+    }
+
+    async function completePendingAdminOAuthLogin(session) {
+      const provider = localStorage.getItem("veltrix_admin_oauth_provider");
+      if (!provider || adminOAuthLoginInProgress) return;
+      localStorage.removeItem("veltrix_admin_oauth_provider");
+      adminOAuthLoginInProgress = true;
+      const errorBox = document.getElementById("adminOAuthLoginError");
+      errorBox.style.display = "none";
+      try {
+        const response = await fetch("/api/admin-oauth-login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ provider, accessToken: session.access_token }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || "Login admin gagal.");
+        isAdminLoggedIn = true;
+        sessionStorage.setItem("veltrix_admin_auth", "1");
+        showToast(`Berhasil masuk sebagai admin melalui ${provider}.`);
+        switchView("admin");
+        renderAdminView();
+      } catch (error) {
+        errorBox.textContent = error.message || "Login admin gagal.";
+        errorBox.style.display = "block";
+      } finally {
+        adminOAuthLoginInProgress = false;
+      }
+    }
+
+    async function signOutCustomer() {
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        showProfileAuthMessage(error.message || "Gagal keluar dari akun.");
+        return;
+      }
+      updateCustomerProfile(null);
+      showToast("Berhasil keluar dari akun.");
+    }
+
+    function renderAdminLoginMethods() {
+      const providers = STORE_SETTINGS.adminLoginProviders || {
+        password: true,
+        google: false,
+        github: false,
+      };
+      const passwordFields = document.getElementById("adminPasswordLoginFields");
+      const googleButton = document.getElementById("adminGoogleLoginButton");
+      const githubButton = document.getElementById("adminGithubLoginButton");
+      const setupMessage = document.getElementById("adminLoginSetupMessage");
+      const passwordOption = document.getElementById("adminLoginProviderPassword");
+      const googleOption = document.getElementById("adminLoginProviderGoogle");
+      const githubOption = document.getElementById("adminLoginProviderGithub");
+      const passwordEnabled = providers.password && adminLoginEnvironment.hasPassword;
+      if (passwordFields) passwordFields.style.display = passwordEnabled ? "block" : "none";
+      document.getElementById("adminUsernameInput").disabled = !passwordEnabled;
+      document.getElementById("adminPasswordInput").disabled = !passwordEnabled;
+      if (googleButton) googleButton.hidden = !(providers.google && adminLoginEnvironment.hasOAuth && supabaseClient);
+      if (githubButton) githubButton.hidden = !(providers.github && adminLoginEnvironment.hasOAuth && supabaseClient);
+      if (passwordOption) passwordOption.disabled = !adminLoginEnvironment.hasPassword;
+      if (googleOption) googleOption.disabled = !adminLoginEnvironment.hasOAuth;
+      if (githubOption) githubOption.disabled = !adminLoginEnvironment.hasOAuth;
+      if (setupMessage) {
+        const oauthSelected = providers.google || providers.github;
+        const availableMethod =
+          (providers.password && adminLoginEnvironment.hasPassword) ||
+          ((providers.google || providers.github) && adminLoginEnvironment.hasOAuth && supabaseClient);
+        setupMessage.style.display = availableMethod ? "none" : "block";
+        setupMessage.textContent = oauthSelected && !adminLoginEnvironment.hasOAuth
+          ? "Atur SUPABASE_URL, SUPABASE_ANON_KEY, ADMIN_EMAILS, dan ADMIN_PASSWORD di Vercel serta provider OAuth di Supabase."
+          : providers.password && !adminLoginEnvironment.hasPassword
+            ? "Atur ADMIN_PASSWORD di Vercel untuk mengaktifkan login password."
+            : "Aktifkan setidaknya satu metode login admin yang sudah dikonfigurasi.";
+      }
     }
 
     async function saveStoreSettings(e) {
@@ -2373,6 +2735,11 @@ Mohon konfirmasinya ya, terima kasih!`;
       const name = document.getElementById("storeNameInput").value.trim();
       const logoInput = document.getElementById("storeLogoInput").value.trim();
       const logoUrl = logoInput ? getProductImageUrl(logoInput) : "";
+      const adminLoginProviders = {
+        password: document.getElementById("adminLoginProviderPassword").checked,
+        google: document.getElementById("adminLoginProviderGoogle").checked,
+        github: document.getElementById("adminLoginProviderGithub").checked,
+      };
       const status = document.getElementById("storeSettingsStatus");
       if (!name || name.length > 60) {
         showToast("Nama toko wajib diisi dan maksimal 60 karakter.");
@@ -2382,6 +2749,13 @@ Mohon konfirmasinya ya, terima kasih!`;
         showToast("Gunakan link logo HTTPS yang valid.");
         return;
       }
+      if (
+        STORE_SETTINGS.adminLoginProviders?.password &&
+        !adminLoginProviders.password &&
+        !window.confirm("Login username dan password akan dinonaktifkan. Lanjutkan?")
+      ) {
+        return;
+      }
 
       const submitButton = e.currentTarget.querySelector("button[type='submit']");
       submitButton.disabled = true;
@@ -2389,7 +2763,7 @@ Mohon konfirmasinya ya, terima kasih!`;
         const response = await fetch("/api/store-settings", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, logoUrl }),
+          body: JSON.stringify({ name, logoUrl, adminLoginProviders }),
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Pengaturan toko gagal disimpan.");
@@ -2438,16 +2812,18 @@ Mohon konfirmasinya ya, terima kasih!`;
 
     async function handleAdminLogin(e) {
       e.preventDefault();
+      const usernameInput = document.getElementById("adminUsernameInput");
       const input = document.getElementById("adminPasswordInput");
       const errBox = document.getElementById("adminLoginError");
       const password = input.value;
+      const username = usernameInput.value.trim();
       errBox.style.display = "none";
 
       try {
         const resp = await fetch("/api/admin-login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password })
+          body: JSON.stringify({ username, password })
         });
         const data = await resp.json();
         if (!resp.ok || !data.ok) {
@@ -2458,6 +2834,7 @@ Mohon konfirmasinya ya, terima kasih!`;
         isAdminLoggedIn = true;
         sessionStorage.setItem("veltrix_admin_auth", "1");
         input.value = "";
+        usernameInput.value = "";
         showToast("Berhasil masuk ke Dashboard Admin!");
         renderAdminView();
       } catch {

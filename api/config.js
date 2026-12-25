@@ -24,6 +24,21 @@ export default function handler(req, res) {
     process.env.PAYMENT_API_URL ||
     "";
 
+  const rawSupabaseUrl = process.env.SUPABASE_URL || "";
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || "";
+  const hasAdminEmails = (process.env.ADMIN_EMAILS || "")
+    .split(",")
+    .some(email => email.trim());
+  let supabaseUrl = "";
+  try {
+    const parsedSupabaseUrl = new URL(rawSupabaseUrl);
+    if (parsedSupabaseUrl.protocol === "https:") {
+      supabaseUrl = parsedSupabaseUrl.origin;
+    }
+  } catch {
+    supabaseUrl = "";
+  }
+
   let normalizedWa = rawOwnerWa.replace(/[^\d]/g, "");
   if (normalizedWa.startsWith("0")) {
     normalizedWa = "62" + normalizedWa.slice(1);
@@ -38,5 +53,11 @@ export default function handler(req, res) {
     hasQrisConfig: Boolean(qrisApiKey && qrisApiUrl),
     hasQrisApiKey: Boolean(qrisApiKey),
     hasQrisApiUrl: Boolean(qrisApiUrl),
+    supabaseUrl: supabaseUrl && supabaseAnonKey ? supabaseUrl : "",
+    supabaseAnonKey: supabaseUrl && supabaseAnonKey ? supabaseAnonKey : "",
+    hasSupabaseAuth: Boolean(supabaseUrl && supabaseAnonKey),
+    hasAdminOAuthLogin: Boolean(
+      supabaseUrl && supabaseAnonKey && hasAdminEmails && adminPassword,
+    ),
   });
 }

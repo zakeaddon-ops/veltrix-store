@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { createAdminSessionCookie } from "../lib/admin-auth.js";
+import { readStoreSettings } from "../lib/store-settings.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -18,6 +19,22 @@ export default async function handler(req, res) {
     });
   }
 
+  let storeSettings;
+  try {
+    ({ settings: storeSettings } = await readStoreSettings());
+  } catch {
+    return res.status(502).json({
+      ok: false,
+      error: "Pengaturan login admin gagal dimuat.",
+    });
+  }
+  if (!storeSettings.adminLoginProviders.password) {
+    return res.status(403).json({
+      ok: false,
+      error: "Login password admin sedang dinonaktifkan.",
+    });
+  }
+
   let body = req.body;
   if (typeof body === "string") {
     try {
@@ -27,20 +44,22 @@ export default async function handler(req, res) {
     }
   }
 
+  const inputUsername = String(body?.username || "").trim();
   const inputPassword = String(body?.password || "");
-  if (!inputPassword) {
-    return res.status(400).json({ ok: false, error: "Sandi admin wajib diisi." });
+  if (!inputUsername || !inputPassword) {
+    return res.status(400).json({ ok: false, error: "Username dan sandi admin wajib diisi." });
   }
 
+  const expectedUsername = process.env.ADMIN_USERNAME || "admin";
   const expectedBuf = Buffer.from(adminPassword, "utf8");
   const inputBuf = Buffer.from(inputPassword, "utf8");
 
-  const isValid =
+  const isPasswordValid =
     expectedBuf.length === inputBuf.length &&
     crypto.timingSafeEqual(expectedBuf, inputBuf);
 
-  if (!isValid) {
-    return res.status(401).json({ ok: false, error: "Sandi admin salah." });
+  if (inputUsername !== expectedUsername || !isPasswordValid) {
+    return res.status(401).json({ ok: false, error: "Username atau sandi admin salah." });
   }
 
   res.setHeader("Set-Cookie", createAdminSessionCookie(adminPassword));
