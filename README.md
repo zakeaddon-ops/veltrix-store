@@ -1,23 +1,27 @@
 # Veltrix Store
 
-Website toko online bergaya **Neo-Brutalism Pastel** dengan dukungan **Environment Variables** (Vercel Serverless API) serta **Dashboard Admin** untuk menambah dan mengelola produk.
+Veltrix Store adalah template toko online satu halaman dengan katalog produk, favorit, keranjang, dan checkout. Pelanggan dapat mengirim pesanan ke WhatsApp atau, jika sudah dikonfigurasi, membuat pembayaran QRIS melalui API penyedia pilihan toko. Halaman admin menyediakan fitur untuk mengelola daftar produk dan stok.
 
-## Environment Variables (Vercel)
-Atur variabel berikut di **Vercel → Project Settings → Environment Variables**:
+## Menjalankan website
 
-| Nama Variabel | Fungsi | Contoh Nilai |
-| --- | --- | --- |
-| `OWNER_WHATSAPP` | Nomor WhatsApp Owner untuk tombol **Chat Owner** & **Checkout** | `6281234567890` |
-| `ADMIN_PASSWORD` | Sandi untuk masuk ke **Dashboard Admin** | `sandi-rahasia-anda` |
-| `QRIS_API_URL` | Endpoint API milik provider QRIS untuk membuat transaksi | `https://api-provider.example.com/qris/create` |
-| `QRIS_API_KEY` | API key/secret milik pengguna | `isi-dari-dashboard-provider` |
-| `QRIS_AUTH_HEADER` | Opsional. Format header Authorization (mis. `Basic xxxx`). Default: `Bearer <QRIS_API_KEY>` | `Bearer isi-token-provider` |
+Website ini menggunakan `index.html` dan Vercel Serverless Functions di folder `api/`. Deploy repository ke Vercel agar endpoint konfigurasi, login admin, dan pembayaran dapat digunakan:
 
-> Setelah menambahkan atau mengubah Environment Variables di Vercel, lakukan **Redeploy** agar perubahan terbaca.
+1. Import repository ini sebagai proyek baru di Vercel.
+2. Buka **Project Settings → Environment Variables**.
+3. Tambahkan variabel yang diperlukan dari tabel di bawah.
+4. Deploy atau redeploy proyek.
 
-## Konfigurasi QRIS untuk Template
+| Variabel | Kegunaan |
+| --- | --- |
+| `OWNER_WHATSAPP` | Nomor WhatsApp untuk chat dan menerima pesanan, gunakan format kode negara seperti `6281234567890`. |
+| `ADMIN_PASSWORD` | Sandi untuk membuka dashboard admin. |
+| `QRIS_API_URL` | URL endpoint provider yang membuat transaksi pembayaran. |
+| `QRIS_API_KEY` | API key provider QRIS. Variabel ini hanya digunakan di server. |
+| `QRIS_AUTH_HEADER` | Opsional. Isi lengkap header `Authorization` jika provider tidak menggunakan format `Bearer`. Jika kosong, server menggunakan `Bearer <QRIS_API_KEY>`. |
 
-Endpoint QRIS menerima `POST /api/create-qris` dan mengirim data berikut ke `QRIS_API_URL`:
+QRIS memerlukan `QRIS_API_URL` dan `QRIS_API_KEY`. Endpoint provider perlu menerima permintaan `POST` berupa JSON dengan jumlah transaksi, mata uang, referensi, deskripsi, dan data pelanggan. Format payload maupun autentikasi bisa berbeda antar-provider; sesuaikan URL dan `QRIS_AUTH_HEADER` dengan dokumentasi provider.
+
+Contoh payload yang dikirim ke provider:
 
 ```json
 {
@@ -33,12 +37,24 @@ Endpoint QRIS menerima `POST /api/create-qris` dan mengirim data berikut ke `QRI
 }
 ```
 
-Respons provider dapat dikembalikan dalam bentuk `data`, `result`, atau objek utama. Dukungan nilai QRIS meliputi `qr_string`, `qris`, `qr_code`, `qrUrl`, `qr_image_url`, `paymentUrl`, dan `url`.
+Respons provider sebaiknya menyediakan kode QR, URL gambar QR, atau URL pembayaran. Server mengenali beberapa nama properti umum seperti `qr_string`, `qr_code`, `qr_image_url`, `payment_url`, dan `url`. Nama properti khusus provider mungkin perlu disesuaikan pada `api/create-qris.js`.
 
-API key selalu dibaca di server Vercel dan tidak dikirim ke atau ditampilkan di browser.
+Jangan menaruh API key di `index.html` atau variabel berawalan `NEXT_PUBLIC_`. Nilai rahasia dikirim dari fungsi server Vercel ke provider. Setelah mengganti variabel, lakukan redeploy.
 
-## Fitur Utama
-- Deteksi otomatis Environment Variables melalui `/api/config` dan verifikasi login admin melalui `/api/admin-login`
-- **Dashboard Admin**: Login dengan sandi dari `ADMIN_PASSWORD`, tambah produk baru, atur stok, hapus produk, dan export `products.json`
-- Katalog multi-kategori (*Produk Digital*, *Fashion & Fisik*, *Makanan & Minuman*, *Jasa Kreatif*)
-- Pencarian real-time, filter *Ready Stok Saja*, Favorit (*Wishlist*), Keranjang Belanja, & Checkout WhatsApp
+## Cara menggunakan toko
+
+1. Buka situs dan pilih produk dari katalog. Gunakan pencarian atau kategori untuk menemukan produk.
+2. Tambahkan produk ke keranjang, lalu isi nama, nomor WhatsApp, dan catatan pesanan.
+3. Pilih metode pembayaran. QRIS akan membuat transaksi jika variabel QRIS sudah terpasang; jika belum, pesanan diteruskan melalui WhatsApp.
+4. Untuk metode selain QRIS, checkout akan membuka WhatsApp dengan ringkasan pesanan.
+
+## Dashboard admin
+
+1. Buka halaman **Admin** dari navigasi.
+2. Masukkan sandi yang sudah diset pada `ADMIN_PASSWORD`.
+3. Tambahkan produk dan atur stok melalui formulir dashboard.
+4. Gunakan tombol **Export** untuk mengunduh data produk dalam `products.json`.
+
+Daftar produk, keranjang, dan favorit saat ini disimpan di penyimpanan browser (`localStorage`). Data tersebut tidak otomatis tersinkron antarperangkat atau browser. Unduh data produk melalui **Export** untuk menyimpan salinannya.
+
+Buatan Khai

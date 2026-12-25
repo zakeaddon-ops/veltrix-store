@@ -1755,12 +1755,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Konfigurasi Nomor WhatsApp Owner (otomatis terdeteksi dari env OWNER_WHATSAPP jika tersedia)
     let STORE_WHATSAPP = "6281234567890";
     let envStatus = { mode: "checking", hasOwnerWhatsapp: false, hasAdminPassword: false, hasQrisConfig: false, hasQrisApiKey: false, hasQrisApiUrl: false };
     let isAdminLoggedIn = sessionStorage.getItem("veltrix_admin_auth") === "1";
 
-    // Daftar produk toko (kosong terlebih dahulu, dikelola dari Dashboard Admin)
     let PRODUCTS = JSON.parse(localStorage.getItem("veltrix_products") || "[]");
 
     let activeCategory = "Semua";
