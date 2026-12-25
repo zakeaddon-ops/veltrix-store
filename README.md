@@ -18,11 +18,11 @@
 > [!IMPORTANT]
 > **Penting**
 >
-> Daftar produk, keranjang, dan favorit saat ini disimpan di `localStorage` browser dan tidak otomatis tersinkron antarperangkat. Jangan pernah menaruh API key QRIS di `index.html`; simpan hanya di Environment Variables Vercel.
+> Katalog produk dan harga disimpan di server Upstash; keranjang dan favorit tetap berada di `localStorage` browser dan tidak otomatis tersinkron antarperangkat. Jangan pernah menaruh API key QRIS di `index.html`; simpan hanya di Environment Variables Vercel.
 
 ## Fitur
 
-- Katalog produk dengan gambar, harga, stok, dan kategori.
+- Katalog produk dengan gambar, harga, stok, dan kategori yang tersimpan bersama di server.
 - Pencarian produk dan filter kategori.
 - Daftar produk favorit.
 - Keranjang belanja dengan ringkasan pesanan.
@@ -37,11 +37,11 @@
 
 ## Menjalankan Website
 
-Website menggunakan `index.html` dan Vercel Serverless Functions di folder `api/`. Deploy repository ke Vercel agar endpoint konfigurasi, login admin, dan pembayaran dapat digunakan:
+Website menggunakan `index.html` dan Vercel Serverless Functions di folder `api/`. Deploy repository ke Vercel agar katalog bersama, endpoint konfigurasi, login admin, dan pembayaran dapat digunakan:
 
 1. Import repository ini sebagai proyek baru di Vercel.
 2. Buka **Project Settings → Environment Variables**.
-3. Tambahkan variabel yang diperlukan seperti dijelaskan pada bagian [Environment Variables](#environment-variables).
+3. Tambahkan variabel yang diperlukan seperti dijelaskan pada bagian [Environment Variables](#environment-variables). Upstash Redis diperlukan untuk menyimpan katalog produk bersama.
 4. Deploy atau redeploy proyek.
 
 ### Login pelanggan dan admin
@@ -67,8 +67,8 @@ Login admin username/password memakai `ADMIN_USERNAME` (default `admin`) dan `AD
 | `ADMIN_USERNAME` | Username admin untuk login password. Default: `admin`. |
 | `ADMIN_PASSWORD` | Sandi untuk membuka dashboard admin dan menandatangani sesi admin. |
 | `ADMIN_EMAILS` | Daftar email admin yang diizinkan memakai login Google/GitHub, pisahkan dengan koma. |
-| `UPSTASH_REDIS_REST_URL` | URL REST database Upstash Redis untuk menyimpan nama dan logo toko agar dibagikan ke semua pengunjung. |
-| `UPSTASH_REDIS_REST_TOKEN` | Token akses REST Upstash Redis. Simpan sebagai environment variable rahasia di Vercel. |
+| `UPSTASH_REDIS_REST_URL` | URL REST database Upstash Redis untuk menyimpan katalog, harga, stok, nama, dan logo toko agar dibagikan ke semua pengunjung. |
+| `UPSTASH_REDIS_REST_TOKEN` | Token akses REST Upstash Redis. Simpan sebagai environment variable rahasia di Vercel; diperlukan untuk katalog bersama dan pengaturan toko. |
 | `SITE_URL` | URL utama website untuk metadata tautan saat website dibagikan, misalnya `https://toko.example.com`. Gunakan URL HTTPS tanpa path. |
 | `SUPABASE_URL` | URL proyek Supabase untuk login pelanggan dan OAuth admin. |
 | `SUPABASE_ANON_KEY` | Publishable/anon key Supabase untuk aplikasi browser. Jangan pernah memasukkan service role key di website. |
@@ -79,6 +79,8 @@ Login admin username/password memakai `ADMIN_USERNAME` (default `admin`) dan `AD
 ### Konfigurasi QRIS
 
 QRIS memerlukan `QRIS_API_URL` dan `QRIS_API_KEY`. Endpoint provider perlu menerima permintaan `POST` berupa JSON dengan jumlah transaksi, mata uang, referensi, deskripsi, dan data pelanggan. Format payload maupun autentikasi bisa berbeda antar-provider; sesuaikan URL dan `QRIS_AUTH_HEADER` dengan dokumentasi provider.
+
+Harga dan stok QRIS dihitung ulang oleh server dari katalog di Upstash; nilai total yang dikirim browser tidak dipakai sebagai sumber harga. Server memeriksa stok saat checkout, tetapi pesanan tidak otomatis mengurangi stok karena status pembayaran provider tidak disinkronkan.
 
 Contoh payload yang dikirim ke provider:
 
@@ -100,7 +102,9 @@ Respons provider sebaiknya menyediakan kode QR, URL gambar QR, atau URL pembayar
 
 ### Pengaturan nama dan logo toko
 
-Untuk mengubah nama toko dan logo dari dashboard admin serta menampilkannya kepada semua pengunjung, buat database **Upstash Redis** dari Vercel Marketplace. Tambahkan `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN` ke Environment Variables proyek, lalu redeploy. Setelah itu, gunakan bagian **Pengaturan Nama Toko & Logo** di dashboard. Link logo harus berupa URL HTTPS yang dapat diakses publik. Sesi admin berakhir otomatis setelah delapan jam.
+Buat database **Upstash Redis** dari Vercel Marketplace. Tambahkan `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN` ke Environment Variables proyek, lalu redeploy. Database ini menyimpan katalog produk, nama toko, logo, dan metode login admin agar dibagikan ke semua pengunjung. Gunakan bagian **Pengaturan Nama Toko & Logo** untuk mengganti nama/logo. Link logo harus berupa URL HTTPS yang dapat diakses publik. Sesi admin berakhir otomatis setelah delapan jam.
+
+Jika katalog lama masih tersimpan di browser admin pada `localStorage`, masuk ke dashboard sekali setelah deploy dengan akun/browser tersebut. Katalog lama akan disalin ke server hanya jika katalog server belum pernah diinisialisasi. Jika katalog server sudah berisi data, katalog lama browser tidak digabung atau dihapus otomatis.
 
 ## Cara Menggunakan Toko
 
@@ -117,14 +121,15 @@ Untuk mengubah nama toko dan logo dari dashboard admin serta menampilkannya kepa
 4. Gunakan tombol **Export** untuk mengunduh data produk dalam `products.json`.
 5. Atur nama toko, logo, dan metode login admin melalui bagian pengaturan di dashboard.
 
-Unduh data produk melalui **Export** untuk menyimpan salinannya.
+Produk dan stok yang dikelola admin disimpan di server dan dibagikan ke semua pengunjung. Unduh data produk melalui **Export** untuk menyimpan salinannya.
 
 ## Catatan Keamanan
 
 - Jangan menaruh API key di `index.html` atau variabel berawalan `NEXT_PUBLIC_`. Nilai rahasia dikirim dari fungsi server Vercel ke provider. Setelah mengganti variabel, lakukan redeploy.
 - `SUPABASE_ANON_KEY` memang digunakan di browser; jangan pernah menaruh Supabase service role key di website.
 - Batasi `ADMIN_EMAILS` hanya untuk akun yang berhak mengelola toko. Simpan `ADMIN_PASSWORD`, `QRIS_API_KEY`, dan token Upstash sebagai Environment Variables rahasia di Vercel.
-- Data produk, keranjang, dan favorit tersimpan di `localStorage` browser, sehingga tidak otomatis tersinkron antarperangkat atau browser.
+- Katalog server hanya dapat diubah melalui endpoint yang memerlukan sesi admin. Keranjang dan favorit tetap berada di `localStorage` dan tidak otomatis tersinkron antarperangkat.
+- Browser harus menerima HTML, CSS, dan JavaScript agar dapat menampilkan website; kode antarmuka tersebut dapat dilihat/disalin. Simpan rahasia dan validasi penting di endpoint server, bukan di front-end.
 
 ---
 

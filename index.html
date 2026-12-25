@@ -1609,7 +1609,7 @@
             <form class="form-body" onsubmit="handleAddProduct(event)">
               <div class="form-group">
                 <label for="prodName">Nama Produk</label>
-                <input class="neo-input" id="prodName" type="text" placeholder="Contoh: Paket Desain Canva Pro 1 Tahun" required />
+                <input class="neo-input" id="prodName" type="text" maxlength="120" placeholder="Contoh: Paket Desain Canva Pro 1 Tahun" required />
               </div>
               <div class="form-group">
                 <label for="prodCat">Kategori</label>
@@ -1636,7 +1636,7 @@
               </div>
               <div class="form-group">
                 <label for="prodDesc">Deskripsi Singkat</label>
-                <textarea class="neo-input" id="prodDesc" rows="2" placeholder="Jelaskan detail atau keunggulan produk..." required></textarea>
+                <textarea class="neo-input" id="prodDesc" rows="2" maxlength="2000" placeholder="Jelaskan detail atau keunggulan produk..." required></textarea>
               </div>
               <div class="form-group">
                 <label for="prodImageUrl">Link Gambar Produk (Opsional)</label>
@@ -1664,6 +1664,7 @@
                 <button class="pill-btn" onclick="clearAllProducts()" title="Kosongkan semua produk">Kosongkan</button>
               </div>
             </div>
+            <p id="productStorageStatus" style="padding:0 14px; font-size:0.8rem; color:var(--ink-muted); line-height:1.5;"></p>
             <div class="cart-items" id="adminProductList"></div>
           </div>
         </div>
@@ -1866,7 +1867,8 @@
     let envStatus = { mode: "checking", hasOwnerWhatsapp: false, hasAdminPassword: false, hasQrisConfig: false, hasQrisApiKey: false, hasQrisApiUrl: false };
     let isAdminLoggedIn = sessionStorage.getItem("veltrix_admin_auth") === "1";
 
-    let PRODUCTS = JSON.parse(localStorage.getItem("veltrix_products") || "[]");
+    let PRODUCTS = [];
+    let catalogInitialized = false;
 
     let activeCategory = "Semua";
     let readyOnly = false;
@@ -1965,9 +1967,9 @@
             <div class="product-thumb ${p.thumbClass || 'thumb-digital'}" onclick="openDetail(${p.id})" style="cursor:pointer;">
               ${imageUrl ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove();" />` : getCategoryIcon(p.category)}
             </div>
-            <span class="cat-tag">${p.category}</span>
-            <h3 class="product-title" onclick="openDetail(${p.id})" style="cursor:pointer;">${p.name}</h3>
-            <p class="product-desc">${p.desc}</p>
+            <span class="cat-tag">${escapeHtml(p.category)}</span>
+            <h3 class="product-title" onclick="openDetail(${p.id})" style="cursor:pointer;">${escapeHtml(p.name)}</h3>
+            <p class="product-desc">${escapeHtml(p.desc)}</p>
           </div>
           <div>
             <div class="price-row">
@@ -2110,7 +2112,7 @@
         return `
           <div class="cart-item">
             <div class="cart-item-info">
-              <div class="cart-item-title">${p.name}</div>
+              <div class="cart-item-title">${escapeHtml(p.name)}</div>
               <div class="cart-item-price">${formatRp(p.price)} × ${c.qty} = <strong>${formatRp(lineTotal)}</strong></div>
             </div>
             <div class="qty-controls">
@@ -2167,42 +2169,32 @@
       const pay = document.getElementById("buyerPay").value;
       const note = document.getElementById("buyerNote").value.trim() || "-";
 
-      let subtotal = 0;
-      const lines = cart.map((c, idx) => {
-        const p = PRODUCTS.find(x => x.id === c.id);
-        const lineTotal = p.price * c.qty;
-        subtotal += lineTotal;
-        return `${idx + 1}. ${p.name} (${c.qty}x) - ${formatRp(lineTotal)}`;
-      });
+      let quote;
+      const promoCode = appliedPromo || "";
+      try {
+        const response = await fetch("/api/order-quote", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: cart, promoCode }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Harga pesanan gagal diverifikasi.");
+        quote = data;
+      } catch (error) {
+        showToast(error.message || "Harga pesanan gagal diverifikasi.");
+        return;
+      }
 
-      const discount = appliedPromo === "TOKO10" ? Math.round(subtotal * 0.10) : 0;
-      const total = Math.max(0, subtotal - discount);
-
-      const message =
-`Halo Admin *${STORE_SETTINGS.name}*, saya ingin memesan:
-
-*Daftar Pesanan:*
-${lines.join("\n")}
-
-Subtotal: ${formatRp(subtotal)}
-Diskon (${appliedPromo || "Tidak ada"}): -${formatRp(discount)}
-*Total Bayar: ${formatRp(total)}*
-
-*Data Pembeli:*
-- Nama: ${name}
-- No. WA: ${wa}
-- Pembayaran: ${pay}
-- Alamat/Catatan: ${note}
-
-Mohon konfirmasinya ya, terima kasih!`;
+      const message = buildOrderMessage(quote, { name, wa, pay, note, promoCode });
 
       if (pay.startsWith("QRIS") && envStatus.hasQrisConfig) {
         await createQrisPayment({
-          amount: total,
+          items: cart,
+          promoCode,
           name,
           wa,
           note,
-          message,
+          pay,
         });
       } else {
         const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
@@ -2211,7 +2203,29 @@ Mohon konfirmasinya ya, terima kasih!`;
       }
     }
 
-    async function createQrisPayment({ amount, name, wa, note, message }) {
+    function buildOrderMessage(quote, { name, wa, pay, note, promoCode = "" }) {
+      const lines = quote.items.map((item, index) =>
+        `${index + 1}. ${item.name} (${item.qty}x) - ${formatRp(item.lineTotal)}`
+      );
+      return `Halo Admin *${STORE_SETTINGS.name}*, saya ingin memesan:
+
+*Daftar Pesanan:*
+${lines.join("\n")}
+
+Subtotal: ${formatRp(quote.subtotal)}
+Diskon (${promoCode || "Tidak ada"}): -${formatRp(quote.discount)}
+*Total Bayar: ${formatRp(quote.total)}*
+
+*Data Pembeli:*
+- Nama: ${name}
+- No. WA: ${wa}
+- Pembayaran: ${pay}
+- Alamat/Catatan: ${note}
+
+Mohon konfirmasinya ya, terima kasih!`;
+    }
+
+    async function createQrisPayment({ items, promoCode, name, wa, note, pay }) {
       const submitButton = document.querySelector(".btn-checkout[type='submit']");
       if (submitButton) submitButton.disabled = true;
       showToast("Menyiapkan pembayaran QRIS...");
@@ -2221,17 +2235,15 @@ Mohon konfirmasinya ya, terima kasih!`;
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            amount,
-            currency: "IDR",
-            reference: `VELTRIX-${Date.now()}`,
-            description: `Pembayaran ${STORE_SETTINGS.name}`,
+            items,
+            promoCode,
             customer: { name, phone: wa, note },
           }),
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Gagal membuat pembayaran QRIS.");
 
-        document.getElementById("qrisAmount").textContent = `${formatRp(amount)} · ${data.reference || data.paymentId || ""}`;
+        document.getElementById("qrisAmount").textContent = `${formatRp(data.amount)} · ${data.reference || data.paymentId || ""}`;
 
         const imageContainer = document.getElementById("qrisImageContainer");
         imageContainer.innerHTML = "";
@@ -2260,13 +2272,11 @@ Mohon konfirmasinya ya, terima kasih!`;
         }
 
         document.getElementById("qrisWhatsappLink").href =
-          `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+          `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(buildOrderMessage(data.quote, { name, wa, pay, note, promoCode }))}`;
         document.getElementById("qrisModal").classList.add("open");
         showToast("QRIS siap. Selesaikan pembayarannya.");
       } catch (error) {
         showToast(error.message || "Gagal membuat pembayaran QRIS.");
-        const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
-        window.open(url, "_blank", "noopener");
       } finally {
         if (submitButton) submitButton.disabled = false;
       }
@@ -2292,8 +2302,8 @@ Mohon konfirmasinya ya, terima kasih!`;
         <div class="product-thumb ${p.thumbClass || 'thumb-digital'}" style="height:130px; margin-bottom:12px;">
           ${imageUrl ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(p.name)}" onerror="this.remove();" />` : getCategoryIcon(p.category)}
         </div>
-        <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">${p.name}</h3>
-        <p style="font-size:0.86rem; color:var(--ink-muted); line-height:1.5; margin-bottom:12px;">${p.desc}</p>
+        <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">${escapeHtml(p.name)}</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); line-height:1.5; margin-bottom:12px;">${escapeHtml(p.desc)}</p>
         <div class="price-row" style="margin-bottom:14px;">
           <span class="price-now" style="font-size:1.2rem;">${formatRp(p.price)}</span>
           ${p.oldPrice > p.price ? `<span class="price-old">${formatRp(p.oldPrice)}</span>` : ""}
@@ -2340,8 +2350,94 @@ Mohon konfirmasinya ya, terima kasih!`;
       ans.style.display = isHidden ? "block" : "none";
     }
 
-    function saveProducts() {
-      localStorage.setItem("veltrix_products", JSON.stringify(PRODUCTS));
+    function setProductStorageStatus(message, isError = false) {
+      const status = document.getElementById("productStorageStatus");
+      if (!status) return;
+      status.textContent = message;
+      status.style.color = isError ? "#dc2626" : "var(--ink-muted)";
+    }
+
+    function getLegacyProducts() {
+      try {
+        const products = JSON.parse(localStorage.getItem("veltrix_products") || "[]");
+        return Array.isArray(products) ? products : [];
+      } catch {
+        return [];
+      }
+    }
+
+    async function loadProducts() {
+      const legacyProducts = getLegacyProducts();
+      let migratedLegacyProducts = false;
+      try {
+        let response = await fetch("/api/products", { cache: "no-store" });
+        let data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Katalog produk gagal dimuat.");
+
+        if (!data.initialized && isAdminLoggedIn && legacyProducts.length > 0) {
+          response = await fetch("/api/products", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ products: legacyProducts, initialize: true }),
+          });
+          data = await response.json();
+          if (response.status === 409) {
+            response = await fetch("/api/products", { cache: "no-store" });
+            data = await response.json();
+          } else if (!response.ok) {
+            throw new Error(data.error || "Produk lama gagal dipindahkan ke server.");
+          } else {
+            migratedLegacyProducts = true;
+          }
+          if (!response.ok) throw new Error(data.error || "Katalog produk gagal dimuat.");
+        }
+
+        PRODUCTS = data.products;
+        catalogInitialized = data.initialized;
+        if (catalogInitialized) {
+          if (migratedLegacyProducts) {
+            localStorage.removeItem("veltrix_products");
+            setProductStorageStatus("Produk lama berhasil dipindahkan. Katalog kini tersimpan di server.");
+          } else if (legacyProducts.length > 0) {
+            setProductStorageStatus("Katalog server aktif. Data produk lama di browser ini tidak digabung otomatis dan tetap disimpan di browser.");
+          } else {
+            setProductStorageStatus("Katalog produk tersimpan di server dan dibagikan ke semua pengunjung.");
+          }
+        } else if (legacyProducts.length > 0) {
+          setProductStorageStatus(
+            isAdminLoggedIn
+              ? "Produk lama belum tersalin. Periksa sesi admin dan coba muat ulang."
+              : "Produk lama di browser admin akan disalin saat admin pertama kali masuk.",
+          );
+        } else {
+          setProductStorageStatus("Katalog server siap. Tambahkan produk pertama dari dashboard admin.");
+        }
+      } catch (error) {
+        PRODUCTS = [];
+        catalogInitialized = false;
+        setProductStorageStatus(error.message || "Katalog server gagal dimuat.", true);
+      }
+      renderProducts();
+      renderWishlist();
+      renderAdminView();
+    }
+
+    async function saveProducts(products) {
+      const response = await fetch("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ products, initialize: !catalogInitialized }),
+      });
+      const data = await response.json();
+      if (response.status === 409) {
+        await loadProducts();
+        throw new Error("Katalog berubah di server. Periksa kembali data sebelum mencoba lagi.");
+      }
+      if (!response.ok) throw new Error(data.error || "Katalog produk gagal disimpan.");
+
+      PRODUCTS = data.products;
+      catalogInitialized = true;
+      setProductStorageStatus("Katalog produk tersimpan di server dan dibagikan ke semua pengunjung.");
       renderProducts();
       renderWishlist();
       renderAdminView();
@@ -2673,6 +2769,7 @@ Mohon konfirmasinya ya, terima kasih!`;
         isAdminLoggedIn = true;
         sessionStorage.setItem("veltrix_admin_auth", "1");
         showToast(`Berhasil masuk sebagai admin melalui ${provider}.`);
+        await loadProducts();
         switchView("admin");
         renderAdminView();
       } catch (error) {
@@ -2836,6 +2933,7 @@ Mohon konfirmasinya ya, terima kasih!`;
         input.value = "";
         usernameInput.value = "";
         showToast("Berhasil masuk ke Dashboard Admin!");
+        await loadProducts();
         renderAdminView();
       } catch {
         errBox.textContent = "Endpoint /api/admin-login tidak tersedia. Pastikan website berjalan di Vercel dengan ADMIN_PASSWORD.";
@@ -2857,7 +2955,7 @@ Mohon konfirmasinya ya, terima kasih!`;
       renderAdminView();
     }
 
-    function handleAddProduct(e) {
+    async function handleAddProduct(e) {
       e.preventDefault();
       const name = document.getElementById("prodName").value.trim();
       const category = document.getElementById("prodCat").value;
@@ -2885,37 +2983,55 @@ Mohon konfirmasinya ya, terima kasih!`;
         desc
       };
 
-      PRODUCTS.unshift(newProd);
-      saveProducts();
-      e.target.reset();
-      document.getElementById("prodStock").value = "10";
-      showToast(`Produk "${name}" ditambahkan!`);
+      try {
+        await saveProducts([newProd, ...PRODUCTS]);
+        e.target.reset();
+        document.getElementById("prodStock").value = "10";
+        showToast(`Produk "${name}" ditambahkan!`);
+      } catch (error) {
+        showToast(error.message || "Produk gagal disimpan.");
+      }
     }
 
-    function adjustAdminStock(id, delta) {
+    async function adjustAdminStock(id, delta) {
       const prod = PRODUCTS.find(p => p.id === id);
       if (!prod) return;
-      prod.stock = Math.max(0, prod.stock + delta);
-      saveProducts();
+      const products = PRODUCTS.map(item => item.id === id
+        ? { ...item, stock: Math.max(0, item.stock + delta) }
+        : item);
+      try {
+        await saveProducts(products);
+      } catch (error) {
+        showToast(error.message || "Stok gagal diperbarui.");
+      }
     }
 
-    function deleteAdminProduct(id) {
-      PRODUCTS = PRODUCTS.filter(p => p.id !== id);
-      cart = cart.filter(c => c.id !== id);
-      wishlist = wishlist.filter(w => w !== id);
-      saveState();
-      saveProducts();
-      showToast("Produk dihapus dari toko");
+    async function deleteAdminProduct(id) {
+      const products = PRODUCTS.filter(p => p.id !== id);
+      try {
+        await saveProducts(products);
+        cart = cart.filter(c => c.id !== id);
+        wishlist = wishlist.filter(w => w !== id);
+        saveState();
+        renderCart();
+        showToast("Produk dihapus dari toko");
+      } catch (error) {
+        showToast(error.message || "Produk gagal dihapus.");
+      }
     }
 
-    function clearAllProducts() {
+    async function clearAllProducts() {
       if (PRODUCTS.length === 0) return;
-      PRODUCTS = [];
-      cart = [];
-      wishlist = [];
-      saveState();
-      saveProducts();
-      showToast("Semua produk dikosongkan");
+      try {
+        await saveProducts([]);
+        cart = [];
+        wishlist = [];
+        saveState();
+        renderCart();
+        showToast("Semua produk dikosongkan");
+      } catch (error) {
+        showToast(error.message || "Katalog gagal dikosongkan.");
+      }
     }
 
     function exportProductsJson() {
@@ -2961,8 +3077,8 @@ Mohon konfirmasinya ya, terima kasih!`;
       listEl.innerHTML = PRODUCTS.map(p => `
         <div class="admin-prod-row">
           <div class="cart-item-info">
-            <div class="cart-item-title">${p.name}</div>
-            <div class="cart-item-price">${p.category} · <strong>${formatRp(p.price)}</strong> · Stok: <strong>${p.stock}</strong></div>
+            <div class="cart-item-title">${escapeHtml(p.name)}</div>
+            <div class="cart-item-price">${escapeHtml(p.category)} · <strong>${formatRp(p.price)}</strong> · Stok: <strong>${p.stock}</strong></div>
           </div>
           <div class="qty-controls">
             <button type="button" class="qty-btn" onclick="adjustAdminStock(${p.id}, -1)" title="Kurangi stok">-</button>
@@ -2976,6 +3092,7 @@ Mohon konfirmasinya ya, terima kasih!`;
     updateBadges();
     renderProducts();
     updateOwnerWhatsappUI();
+    loadProducts();
     loadEnvConfig();
   </script>
 </body>

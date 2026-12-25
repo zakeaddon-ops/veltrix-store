@@ -1,4 +1,8 @@
+import crypto from "node:crypto";
+import { calculateOrder, readProducts } from "../lib/product-store.js";
+
 export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
@@ -22,33 +26,51 @@ export default async function handler(req, res) {
     });
   }
 
-  let body = req.body;
+  let body = req.body || {};
   if (typeof body === "string") {
     try {
       body = JSON.parse(body);
     } catch {
-      body = {};
+      return res.status(400).json({ error: "Format permintaan tidak valid." });
     }
   }
 
-  const amount = Number(body?.amount);
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return res.status(400).json({ error: "Amount tidak valid." });
+  let products;
+  let quote;
+  try {
+    ({ products } = await readProducts());
+    quote = calculateOrder(products, body.items, body.promoCode || "");
+  } catch (error) {
+    const status = /Atur UPSTASH|belum lengkap/.test(error.message)
+      ? 503
+      : /Upstash/.test(error.message) ? 502 : 400;
+    return res.status(status).json({ error: error.message || "Data pesanan tidak valid." });
+  }
+  if (quote.total <= 0) {
+    return res.status(400).json({ error: "Total pembayaran QRIS harus lebih besar dari nol." });
   }
 
+  const name = String(body?.customer?.name || "").trim();
+  const phone = String(body?.customer?.phone || "").trim();
+  const note = String(body?.customer?.note || "").trim();
+  if (name.length > 120 || phone.length > 40 || note.length > 1000) {
+    return res.status(400).json({ error: "Data pembeli terlalu panjang." });
+  }
+
+  const reference = `VELTRIX-${Date.now()}-${crypto.randomBytes(4).toString("hex")}`;
   const authHeader =
     process.env.QRIS_AUTH_HEADER ||
     `Bearer ${apiKey}`;
 
   const payload = {
-    amount,
-    currency: String(body?.currency || "IDR"),
-    reference: String(body?.reference || `VELTRIX-${Date.now()}`),
-    description: String(body?.description || "Pembayaran Veltrix Store"),
+    amount: quote.total,
+    currency: "IDR",
+    reference,
+    description: "Pembayaran Veltrix Store",
     customer: {
-      name: String(body?.customer?.name || ""),
-      phone: String(body?.customer?.phone || ""),
-      note: String(body?.customer?.note || ""),
+      name,
+      phone,
+      note,
     },
   };
 
@@ -61,6 +83,7 @@ export default async function handler(req, res) {
         "Authorization": authHeader,
       },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(12000),
     });
 
     const text = await upstream.text();
@@ -131,8 +154,9 @@ export default async function handler(req, res) {
       qrImageUrl,
       paymentUrl,
       paymentId,
-      amount,
+      amount: quote.total,
       reference: payload.reference,
+      quote,
     });
   } catch {
     return res.status(502).json({
