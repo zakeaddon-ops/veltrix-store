@@ -955,6 +955,123 @@
     .nav-icon.c-yellow { background: var(--yellow); }
     .nav-icon.c-pink { background: var(--pink); }
 
+    .site-footer {
+      width: calc(100% - 28px);
+      max-width: 932px;
+      margin: 20px auto 140px;
+      padding: 22px;
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 6px 0 #000000;
+    }
+
+    .site-footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .site-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .site-footer-logo {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 3px 0 #000000;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .site-footer-brand-name {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .site-footer-description {
+      max-width: 360px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .site-footer-heading {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: var(--indigo-soft);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .site-footer-links {
+      display: grid;
+      justify-items: start;
+      gap: 8px;
+    }
+
+    .site-footer-link {
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .site-footer-link:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer-link:focus-visible {
+      outline: 3px solid var(--indigo);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .site-footer-link.yellow { color: #725900; }
+    .site-footer-link.indigo { color: var(--indigo); }
+    .site-footer-link.green { color: #167342; }
+
+    .site-footer-bottom {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 2px dashed #858585;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .site-footer {
+        padding: 26px 30px 18px;
+      }
+
+      .site-footer-grid {
+        grid-template-columns: 1.3fr 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1137,11 +1254,6 @@
               <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
             </svg>
             <span id="cartCountHeader">0</span>
-          </button>
-          <button class="icon-circle-btn" onclick="switchView('admin')" title="Dashboard Admin" aria-label="Dashboard Admin">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
           </button>
         </div>
       </div>
@@ -1682,6 +1794,20 @@
           <p class="hero-desc">Masuk dengan Google atau email dan password untuk mengelola profil pelanggan.</p>
         </div>
       </div>
+      <div class="neo-card section-card" style="padding:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <strong>Area Pemilik Toko</strong>
+          <p style="font-size:0.84rem; color:var(--ink-muted); line-height:1.5; margin-top:4px;">
+            Kelola katalog produk dan pengaturan toko melalui dashboard admin.
+          </p>
+        </div>
+        <button type="button" class="pill-btn primary" onclick="switchView('admin')">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Dashboard Admin
+        </button>
+      </div>
       <div id="profileSetupWarning" class="neo-card section-card" style="padding:18px;">
         <strong>Login belum diaktifkan</strong>
         <p style="font-size:0.84rem; line-height:1.5; margin-top:6px;">
@@ -1724,6 +1850,38 @@
       </div>
     </section>
   </div>
+
+  <footer class="site-footer" aria-label="Informasi Veltrix Store">
+    <div class="site-footer-grid">
+      <div>
+        <div class="site-footer-brand">
+          <span class="site-footer-logo" aria-hidden="true">V</span>
+          <span class="site-footer-brand-name">Veltrix Store</span>
+        </div>
+        <p class="site-footer-description">
+          Toko online buka 24 jam dengan proses cepat dan checkout praktis langsung lewat WhatsApp.
+        </p>
+      </div>
+      <div>
+        <h2 class="site-footer-heading">Navigasi Toko</h2>
+        <nav class="site-footer-links" aria-label="Navigasi toko">
+          <button type="button" class="site-footer-link yellow" onclick="switchView('home')">Katalog Produk</button>
+          <button type="button" class="site-footer-link indigo" onclick="applyPromoShortcut(); switchView('cart')">Promo Hari Ini</button>
+          <button type="button" class="site-footer-link" onclick="switchView('cart')">Keranjang</button>
+          <button type="button" class="site-footer-link" onclick="switchView('wishlist')">Favorit Saya</button>
+        </nav>
+      </div>
+      <div>
+        <h2 class="site-footer-heading">Bantuan</h2>
+        <nav class="site-footer-links" aria-label="Bantuan">
+          <button type="button" class="site-footer-link" onclick="switchView('guide')">Panduan Belanja</button>
+          <button type="button" class="site-footer-link green" onclick="openCSModal()">Chat Admin (WA)</button>
+          <button type="button" class="site-footer-link" onclick="switchView('guide')">Garansi Penuh</button>
+        </nav>
+      </div>
+    </div>
+    <div class="site-footer-bottom">Copyright © 2026 Veltrix Store</div>
+  </footer>
 
   <nav class="bottom-nav-wrap" aria-label="Navigasi Utama">
     <div class="bottom-nav">

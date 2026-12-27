@@ -115,7 +115,7 @@ Jika katalog lama masih tersimpan di browser admin pada `localStorage`, masuk ke
 
 ## Dashboard Admin
 
-1. Buka halaman **Admin** dari navigasi.
+1. Buka menu **Profil** pada navigasi, lalu pilih **Dashboard Admin** di bagian Area Pemilik Toko.
 2. Masuk menggunakan metode yang aktif. Untuk username/password, gunakan `ADMIN_USERNAME` (atau `admin` jika tidak disetel) dan `ADMIN_PASSWORD`.
 3. Tambahkan produk dan atur stok melalui formulir dashboard. Isi kolom link gambar dengan URL HTTPS yang dapat dibuka publik agar gambar tampil di katalog dan detail produk.
 4. Gunakan tombol **Export** untuk mengunduh data produk dalam `products.json`.
